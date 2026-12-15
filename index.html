@@ -15,7 +15,8 @@
 :root{
   --bg:#F2F5F9;--card:#fff;--card2:#F7F9FC;--ink:#0F2740;--muted:#5B6B7F;--line:#D9E1EB;
   --navy:#0B2A4A;--navy2:#123B66;--teal:#0E7C86;--tealbg:rgba(14,124,134,.1);--gold:#B8892B;--goldbg:rgba(184,137,43,.14);
-  --s0:#B9791A;--s0bg:rgba(185,121,26,.13);--s1:#2A67AE;--s1bg:rgba(42,103,174,.12);--s2:#5B4B9A;--s2bg:rgba(91,75,154,.13);
+  --s0:#f2a600;--s0bg:rgba(242,166,0,.16);--s1:#257de0;--s1bg:rgba(37,125,224,.12);--s2:#ee7fac;--s2bg:rgba(238,127,172,.18);
+  --v-annual:#0E7C86;--v-sick:#6a4ce2;--v-emergency:#c2571a;--v-training:#008a17;--v-other:#6B7A8C;--vink:#fff;
   --err:#B3261E;--errbg:rgba(179,38,30,.1);--warn:#9A6200;--warnbg:rgba(224,148,20,.16);--ok:#1B7F4B;--okbg:rgba(27,127,75,.11);
   --shadow:0 1px 2px rgba(11,42,74,.06),0 6px 18px rgba(11,42,74,.07);--r:14px;
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
@@ -23,7 +24,8 @@
 :root[data-theme=dark]{
   --bg:#08121E;--card:#101D2E;--card2:#0D1827;--ink:#E6EDF5;--muted:#93A4B8;--line:#22344A;
   --teal:#38B2BC;--tealbg:rgba(56,178,188,.13);--gold:#D9A93F;--goldbg:rgba(217,169,63,.16);
-  --s0:#E0A23C;--s0bg:rgba(224,162,60,.16);--s1:#6AA3E8;--s1bg:rgba(106,163,232,.16);--s2:#A292E0;--s2bg:rgba(162,146,224,.18);
+  --s0:#d28e05;--s0bg:rgba(210,142,5,.2);--s1:#338ced;--s1bg:rgba(51,140,237,.18);--s2:#e24d8b;--s2bg:rgba(226,77,139,.2);
+  --v-annual:#38B2BC;--v-sick:#9887ef;--v-emergency:#f18a59;--v-training:#4cc364;--v-other:#9fb0c3;--vink:#06121c;
   --err:#FF8A80;--errbg:rgba(255,138,128,.13);--warn:#F2B84B;--warnbg:rgba(242,184,75,.15);--ok:#5FD08F;--okbg:rgba(95,208,143,.13);
   --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
 }
@@ -97,7 +99,7 @@ select{width:auto;max-width:100%}
 label.f{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin:10px 0 4px}
 .pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700}
 .pill.err{background:var(--errbg);color:var(--err)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.info{background:var(--tealbg);color:var(--teal)}.pill.ok{background:var(--okbg);color:var(--ok)}
-.pill.s0{background:var(--s0bg);color:var(--s0)}.pill.s1{background:var(--s1bg);color:var(--s1)}.pill.s2{background:var(--s2bg);color:var(--s2)}
+.pill.s0,.pill.s1,.pill.s2{color:var(--ink);border-inline-start:4px solid}.pill.s0{background:var(--s0bg);border-color:var(--s0)}.pill.s1{background:var(--s1bg);border-color:var(--s1)}.pill.s2{background:var(--s2bg);border-color:var(--s2)}
 .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;flex:none}
 .av.sm{width:28px;height:28px;font-size:11px}
 .ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:inline-grid;place-items:center;color:var(--teal);text-decoration:none;flex:none}
@@ -217,7 +219,7 @@ label.f{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin
 .tl .we{background:var(--goldbg)}
 .tl .td{box-shadow:inset 2px 0 0 var(--teal),inset -2px 0 0 var(--teal)}
 .tl .sh{cursor:pointer}
-.tl .sh.s0{background:var(--s0);color:#fff}.tl .sh.s1{background:var(--s1);color:#fff}.tl .sh.s2{background:var(--s2);color:#fff}
+.tl .sh.s0{background:var(--s0);color:#1a1200}.tl .sh.s1{background:var(--s1);color:#fff}.tl .sh.s2{background:var(--s2);color:#2a0a18}.tl .sh.m{color:#1a1200}
 .tl .sh.m{background:linear-gradient(135deg,var(--s0) 50%,var(--s2) 50%)}
 .tl .lv{background:repeating-linear-gradient(45deg,var(--errbg),var(--errbg) 4px,transparent 4px,transparent 8px);color:var(--err)}
 .tl .sh.sw{outline:3px solid var(--gold);outline-offset:-3px}
@@ -261,13 +263,44 @@ body.ed .tl .em{cursor:pointer}
 .mini-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px}
 .mini-cal .w{font-size:10px;text-align:center;color:var(--muted)}
 .mini-cal .d{border-radius:7px;border:1px solid var(--line);text-align:center;font-size:12px;padding:5px 0;min-height:32px;cursor:pointer}
-.mini-cal .d.s0{background:var(--s0);color:#fff;border-color:var(--s0)}.mini-cal .d.s1{background:var(--s1);color:#fff;border-color:var(--s1)}.mini-cal .d.s2{background:var(--s2);color:#fff;border-color:var(--s2)}
+.mini-cal .d.s0{background:var(--s0);color:#1a1200;border-color:var(--s0)}.mini-cal .d.s1{background:var(--s1);color:#fff;border-color:var(--s1)}.mini-cal .d.s2{background:var(--s2);color:#2a0a18;border-color:var(--s2)}
 .mini-cal .d.lv{background:var(--errbg);color:var(--err)}
 .sec{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 6px}
 :root[lang=ar] .sec{text-transform:none;letter-spacing:0;font-size:13px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 footer.ft{text-align:center;color:var(--muted);font-size:12px;padding:18px 12px}
 
+/* clarity + vacations */
+.kpi span{display:block}
+.kpi small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+.hint{font-size:12.5px;color:var(--muted);margin:2px 0 10px;line-height:1.5}
+.bw{position:relative}
+.avg{position:absolute;top:-3px;bottom:-3px;border-inline-start:2px dashed var(--ink);opacity:.65;pointer-events:none;z-index:1}
+.sbar i{display:grid;place-items:center;font-size:10.5px;font-weight:700;overflow:hidden}
+.sbar i.s0{color:#1a1200}.sbar i.s1{color:#fff}.sbar i.s2{color:#2a0a18}
+table.tb{width:100%;border-collapse:collapse;font-size:13px}
+table.tb th,table.tb td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+table.tb th{color:var(--muted);font-size:12px}
+table.tb td.n{text-align:center;font-weight:700}
+.tbw{overflow:auto;-webkit-overflow-scrolling:touch}
+.vtag{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;color:var(--vink)}
+.vcard{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:8px;cursor:pointer;border-inline-start:5px solid var(--vcol,var(--line))}
+.vcard .nm{flex:1;min-width:0}.vcard .nm b{display:block}
+.vcard .mt{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.tl .vc{color:var(--vink);cursor:pointer}
+.tl .vc.pend{opacity:.5;background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.35) 4px 8px)}
+.tl .vc.clash{box-shadow:inset 0 0 0 3px var(--err)}
+.tl .dot{width:7px;height:7px;border-radius:50%;background:var(--muted);display:block}
+body.ed .tl .em.vq{cursor:pointer}
+.lvbar{height:12px;border-radius:6px;background:var(--card2);border:1px solid var(--line);overflow:hidden;position:relative}
+.lvbar i{display:block;height:100%;background:var(--v-annual)}
+.lvbar.over i{background:var(--err)}
+.vleg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0 10px}
+.vleg span{display:inline-flex;align-items:center;gap:5px}
+.vleg b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;color:var(--vink);font-size:11px}
+.about p{margin:6px 0}
+.about ul{margin:6px 0;padding-inline-start:20px}
+.about li{margin:4px 0}
 @media print{
   header.top,nav,.demo,.editbar,.bar,.swapbar,.toast,.ov{display:none!important}
   body{background:#fff}main{padding:0}.card,.dc{box-shadow:none}
@@ -321,7 +354,7 @@ const AR={
 'Tap a day to edit':'اضغط على اليوم للتعديل','Tap a cell to assign':'اضغط على الخلية للإسناد','Assign to…':'إسناد إلى…','Mark leave on this day':'تسجيل إجازة في هذا اليوم','Remove leave':'إلغاء الإجازة',
 'Added {0} to {1}':'تمت إضافة {0} إلى {1}','Removed {0} from {1}':'تمت إزالة {0} من {1}','Replaced {0} with {1} on {2}':'استبدال {0} بـ {1} في {2}','Swapped {0} and {1}':'تبديل {0} و{1}','Moved {0} to {1}':'نُقل {0} إلى {1}','Leave added for {0}':'إجازة مضافة لـ {0}','Leave removed for {0}':'إجازة محذوفة لـ {0}','Contact updated for {0}':'تحديث بيانات {0}','Doctor added: {0}':'إضافة طبيب: {0}','Doctor deleted: {0}':'حذف طبيب: {0}','Settings changed':'تغيير الإعدادات','Month created: {0}':'إنشاء شهر: {0}','Month regenerated: {0}':'إعادة توليد شهر: {0}','Original roster restored':'استعادة الجدول الأصلي','Schedule imported':'استيراد جدول',
 '{0} · {1}':'{0} · {1}','No changes yet':'لا توجد تعديلات بعد','Warning shown but edit allowed':'تحذير: تم الحفظ مع وجود ملاحظة','Cannot swap: doctor already on that shift':'لا يمكن التبديل: الطبيب مُسند لتلك المناوبة','Nothing here to swap':'لا يوجد ما يُبدَّل هنا',
-'h':'س','m':'د','shifts this month':'مناوبات هذا الشهر','Back':'رجوع','Done':'تم','Notes from the original roster':'ملاحظات الجدول','Attendance in person is required for the whole medical team.':'الحضور الفعلي مطلوب لكامل الفريق الطبي.','The on-call doctor handles cases inside and outside the city.':'يستلم الطبيب المناوب الحالات داخل المدينة وخارجها.','Cases are logged and tasks assigned by the medical director.':'تُقيَّد الحالات وتُوزَّع المهام من قبل المدير الطبي.','When on call the doctor must keep official hours and stay at the center.':'عند وجود مناوبة يلتزم الطبيب بالدوام الرسمي والتواجد بالمركز.',
+'h':'س','m':'د','shifts this month':'مناوبات هذا الشهر','Vacations':'الإجازات','Add vacation':'إضافة إجازة','Edit vacation':'تعديل الإجازة','Planner':'المخطط','Balances':'الأرصدة','Annual leave':'إجازة اعتيادية','Sick leave':'إجازة مرضية','Emergency leave':'إجازة طارئة','Training / course':'دورة تدريبية','Other':'أخرى','Approved':'معتمدة','Pending':'قيد الاعتماد','Status':'الحالة','Type':'النوع','Note':'ملاحظة','Doctor':'الطبيب','Remove doctor from conflicting shifts':'إزالة الطبيب من المناوبات المتعارضة','No roster clashes':'لا يوجد تعارض مع المناوبات','{0} roster shifts fall in this period':'{0} مناوبة تقع ضمن هذه الفترة','Overlaps another vacation of this doctor':'تتداخل مع إجازة أخرى لنفس الطبيب','From date must be before To date':'يجب أن يسبق تاريخ البداية تاريخ النهاية','Vacation added for {0}':'إضافة إجازة لـ {0}','Vacation updated for {0}':'تعديل إجازة {0}','Vacation removed for {0}':'حذف إجازة {0}','Starting in the next 14 days':'تبدأ خلال 14 يوماً','Days off this month':'أيام الإجازة هذا الشهر','Pending approval':'بانتظار الاعتماد','Roster clashes':'تعارضات مع الجدول','Leave balance':'رصيد الإجازات','Entitlement':'المستحق','Used':'المستخدم','Other leave':'إجازات أخرى','Over entitlement':'تجاوز الرصيد','Annual leave entitlement (days / year)':'رصيد الإجازة السنوي (أيام / سنة)','All types':'كل الأنواع','Starting soon':'تبدأ قريباً','No vacations found':'لا توجد إجازات','Who is away, when, and how it affects the roster':'من هو غائب ومتى وأثر ذلك على الجدول','Doctors with an approved or pending vacation today':'أطباء لديهم إجازة معتمدة أو قيد الاعتماد اليوم','Vacations whose first day is within 14 days':'إجازات يبدأ أول يوم منها خلال 14 يوماً','Sum of vacation days of all doctors in {0}':'مجموع أيام الإجازة لكل الأطباء في {0}','Pending requests · vacations that overlap a roster shift':'طلبات قيد الاعتماد · إجازات تتقاطع مع مناوبة','Each coloured cell is a day off (letter = type). Faded = pending approval. Red outline = the doctor also has a roster shift that day. Dot = has a shift. Tap a cell to open it.':'كل خلية ملونة هي يوم إجازة (الحرف = النوع). الباهت = قيد الاعتماد. الإطار الأحمر = للطبيب مناوبة في نفس اليوم. النقطة = لديه مناوبة. اضغط على الخلية لفتحها.','Sick, training and other leave do not reduce the balance.':'الإجازات المرضية والدورات والأخرى لا تخصم من الرصيد.','About & glossary':'عن اللوحة والمصطلحات','How numbers are calculated':'كيف تُحسب الأرقام','Views':'العروض','Balanced':'متوازن','Uneven':'غير متوازن','Chart':'رسم بياني','Table':'جدول','Average: {0} shifts':'المتوسط: {0} مناوبة','Doctor assignments – a shift with 2 doctors counts twice':'عدد التكليفات – المناوبة بطبيبين تُحسب مرتين','Shifts with at least one doctor ÷ all shifts':'المناوبات التي فيها طبيب واحد على الأقل ÷ كل المناوبات','Third (night) period, counted on the day it starts':'الفترة الثالثة (الليلية) وتُحسب على يوم بدايتها','Fridays and Saturdays':'الجمعة والسبت','Total shifts in this period':'إجمالي المناوبات في هذه الفترة','100 = perfectly even · below 75 = uneven':'100 = توزيع متساوٍ تماماً · أقل من 75 = غير متوازن','Fewest shifts among doctors who work':'الأقل بين الأطباء الذين لديهم مناوبات','Each bar is one doctor. Colours show shift type; numbers inside are shift counts. The dashed line is the average.':'كل شريط يمثل طبيباً. الألوان تمثل نوع المناوبة والأرقام داخلها عدد المناوبات. الخط المتقطع هو المتوسط.','Each day has 3 stripes – morning, evening, night. Red stripe = nobody assigned. Red/gold dot or outline = alert on that day.':'لكل يوم ثلاثة أشرطة – صباحي ومسائي وليلي. الشريط الأحمر = لا يوجد مناوب. النقطة أو الإطار الأحمر/الذهبي = تنبيه في ذلك اليوم.','Each bar is a doctor\'s total shifts over the quarter; colours are months.':'كل شريط هو إجمالي مناوبات الطبيب خلال الربع؛ والألوان تمثل الأشهر.','Back':'رجوع','Done':'تم','Notes from the original roster':'ملاحظات الجدول','Attendance in person is required for the whole medical team.':'الحضور الفعلي مطلوب لكامل الفريق الطبي.','The on-call doctor handles cases inside and outside the city.':'يستلم الطبيب المناوب الحالات داخل المدينة وخارجها.','Cases are logged and tasks assigned by the medical director.':'تُقيَّد الحالات وتُوزَّع المهام من قبل المدير الطبي.','When on call the doctor must keep official hours and stay at the center.':'عند وجود مناوبة يلتزم الطبيب بالدوام الرسمي والتواجد بالمركز.',
 'Morning (1st)':'صباحي (1)','Evening (2nd)':'مسائي (2)','Night (3rd)':'ليلي (3)','Open day':'فتح اليوم','{0} shifts':'{0} مناوبات','{0} on call':'{0} مناوب','In {0}':'بعد {0}','No doctors':'لا يوجد أطباء','Print / PDF':'طباعة / PDF','Quarterly overview':'نظرة ربعية','Coverage per day':'التغطية اليومية','Full':'مكتملة','Open':'ناقصة','Has alerts':'بها تنبيهات'
 };
 let LANG='ar';
@@ -422,34 +455,39 @@ function seedState(){
   ['2027-01','2027-02','2027-03'].forEach(m=>months[m]=genMonth(m,docs));
   return {v:1,lang:'ar',theme:'auto',pin:'1234',maxShifts:7,maxConsec:5,
     times:[['07:30','15:30'],['15:30','23:30'],['23:30','07:30']],
-    docs,months,leaves:{d11:['2026-12-08','2026-12-09','2026-12-10']},log:[]};
+    docs,months,annualDays:30,log:[],vacations:[
+      {id:'v1',doc:'d11',type:'annual',from:'2026-12-08',to:'2026-12-10',note:'',status:'approved'},
+      {id:'v2',doc:'d3',type:'sick',from:'2026-12-14',to:'2026-12-15',note:'',status:'approved'},
+      {id:'v3',doc:'d5',type:'training',from:'2026-12-23',to:'2026-12-25',note:'',status:'approved'},
+      {id:'v4',doc:'d16',type:'annual',from:'2026-12-26',to:'2026-12-28',note:'',status:'pending'},
+      {id:'v5',doc:'d9',type:'annual',from:'2026-12-28',to:'2026-12-31',note:'',status:'approved'}]};
 }
 let S=load();
 function load(){
-  try{const j=store.get(KEY);if(j){const o=JSON.parse(j);if(o&&o.v===1&&o.docs&&o.months)return o}}catch(e){}
+  try{const j=store.get(KEY);if(j){const o=JSON.parse(j);if(o&&o.v===1&&o.docs&&o.months){if(!o.vacations){o.vacations=legacyLeaves(o.leaves||{});delete o.leaves}if(!o.annualDays)o.annualDays=30;return o}}}catch(e){}
   return seedState();
 }
 function save(){store.set(KEY,JSON.stringify(S))}
 LANG=S.lang||'ar';
 
 /* UI state */
-const U={tab:'today',month:null,q:null,mview:window.innerWidth<700?'list':'grid',unlocked:false,sheets:[],swap:null,sim:null,wscope:'month',wsort:'total',dq:'',afilter:'all',toastT:0};
+const U={vtab:'planner',vdoc:'',vtype:'all',wview:'chart',tab:'today',month:null,q:null,mview:window.innerWidth<700?'list':'grid',unlocked:false,sheets:[],swap:null,sim:null,wscope:'month',wsort:'total',dq:'',afilter:'all',toastT:0};
 (function initNav(){const nm=nowYM();U.month=S.months[nm]?nm:'2026-12';const p=parseYM(U.month);U.q={y:p.y,q:Math.floor((p.m-1)/3)}})();
 
 /* undo */
 const undoS=[],redoS=[];
-const snap=()=>JSON.stringify({docs:S.docs,months:S.months,leaves:S.leaves,times:S.times,maxShifts:S.maxShifts,maxConsec:S.maxConsec,pin:S.pin});
+const snap=()=>JSON.stringify({docs:S.docs,months:S.months,vacations:S.vacations,annualDays:S.annualDays,times:S.times,maxShifts:S.maxShifts,maxConsec:S.maxConsec,pin:S.pin});
 function restore(j){const o=JSON.parse(j);Object.assign(S,o)}
-let ALC={};
+let ALC={},LVC=null;
 function mutate(k,p,fn){
   if(!U.unlocked){askPin();return false}
   undoS.push(snap());if(undoS.length>60)undoS.shift();redoS.length=0;
   fn();
   S.log.unshift({ts:Date.now(),ar:t(k,p,'ar'),en:t(k,p,'en')});if(S.log.length>200)S.log.length=200;
-  ALC={};save();render();return true;
+  ALC={};LVC=null;save();render();return true;
 }
-function doUndo(){if(!undoS.length)return toast(t('Nothing to undo'));redoS.push(snap());restore(undoS.pop());S.log.unshift({ts:Date.now(),ar:'تراجع',en:'Undo'});ALC={};save();render()}
-function doRedo(){if(!redoS.length)return toast(t('Nothing to redo'));undoS.push(snap());restore(redoS.pop());S.log.unshift({ts:Date.now(),ar:'إعادة',en:'Redo'});ALC={};save();render()}
+function doUndo(){if(!undoS.length)return toast(t('Nothing to undo'));redoS.push(snap());restore(undoS.pop());S.log.unshift({ts:Date.now(),ar:'تراجع',en:'Undo'});ALC={};LVC=null;save();render()}
+function doRedo(){if(!redoS.length)return toast(t('Nothing to redo'));undoS.push(snap());restore(redoS.pop());S.log.unshift({ts:Date.now(),ar:'إعادة',en:'Redo'});ALC={};LVC=null;save();render()}
 
 /* ============ domain ============ */
 const docById=id=>S.docs.find(d=>d.id===id);
@@ -462,7 +500,19 @@ const SHN=['Morning','Evening','Night'];
 const shName=s=>t(SHN[s]);
 const shClass=s=>'s'+s;
 function dayRec(ym,d){const M=S.months[ym];return M?M.days[d-1]:null}
-function onLeave(id,date){const l=S.leaves[id];return !!(l&&l.includes(date))}
+function dRange(a,b){const out=[];const A=new Date(a+'T00:00:00'),B=new Date(b+'T00:00:00');for(let x=new Date(A);x<=B&&out.length<400;x.setDate(x.getDate()+1))out.push(x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate()));return out}
+function legacyLeaves(l){const out=[];Object.keys(l).forEach(id=>{const ds=l[id].slice().sort();let a=null,b=null;const flush=()=>{if(a)out.push({id:'v'+out.length+id,doc:id,type:'annual',from:a,to:b,note:'',status:'approved'})};ds.forEach(x=>{if(a&&dRange(b,x).length===2){b=x}else{flush();a=b=x}});flush()});return out}
+function leaveMap(){if(LVC)return LVC;LVC={};S.vacations.forEach(v=>dRange(v.from,v.to).forEach(dt=>{(LVC[v.doc]=LVC[v.doc]||{})[dt]=v}));return LVC}
+function leaveOf(id,date){const m=leaveMap();return (m[id]&&m[id][date])||null}
+function onLeave(id,date){return !!leaveOf(id,date)}
+const isoParts=iso=>({ym:iso.slice(0,7),d:+iso.slice(8)});
+const dateMedISO=iso=>{const q=isoParts(iso);return dateMed(q.ym,q.d)};
+const addDaysISO=(iso,n)=>{const q=isoParts(iso),p=parseYM(q.ym);const x=new Date(p.y,p.m-1,q.d+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+const VT={annual:{n:'Annual leave',l:['A','ع']},sick:{n:'Sick leave',l:['S','م']},emergency:{n:'Emergency leave',l:['E','ط']},training:{n:'Training / course',l:['T','د']},other:{n:'Other',l:['O','أ']}};
+const vtl=k=>VT[k].l[LANG==='ar'?1:0];
+function shiftsInRange(id,from,to){const out=[];dRange(from,to).forEach(dt=>{const q=isoParts(dt);const D=dayRec(q.ym,q.d);if(D)D.forEach((a,s)=>{if(a.includes(id))out.push({ym:q.ym,d:q.d,s})})});return out}
+function removeDay(v,date){const all=dRange(v.from,v.to);S.vacations=S.vacations.filter(x=>x!==v);let seg=[];const flush=()=>{if(seg.length){S.vacations.push(Object.assign({},v,{id:'v'+Date.now()+Math.floor(Math.random()*9999),from:seg[0],to:seg[seg.length-1]}));seg=[]}};all.forEach(x=>{if(x===date)flush();else seg.push(x)});flush()}
+const kpi=(v,l,h,c)=>`<div class="kpi ${c||''}"><b>${v}</b><span>${l}</span>${h?`<small>${h}</small>`:''}</div>`;
 function tmin(s){const a=s.split(':');return +a[0]*60+ +a[1]}
 function shiftHours(s){let a=tmin(S.times[s][0]),b=tmin(S.times[s][1]);if(b<=a)b+=1440;return (b-a)/60}
 function windowOf(ym,d,s){const p=parseYM(ym);const A=S.times[s][0].split(':'),B=S.times[s][1].split(':');const st=new Date(p.y,p.m-1,d,+A[0],+A[1]);const en=new Date(p.y,p.m-1,d,+B[0],+B[1]);if(en<=st)en.setDate(en.getDate()+1);return{st,en}}
@@ -554,6 +604,7 @@ const IC={
  quarter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
  timeline:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M8 12h12M4 18h8"/></svg>',
  doctors:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M22 21c0-3-1.5-5-4-5.8"/></svg>',
+ vacations:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5a1 1 0 011-1h4a1 1 0 011 1v3M3 13h18"/></svg>',
  workload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
  alerts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>',
  more:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
@@ -571,7 +622,7 @@ const IC={
 };
 const SHI=['sun','sunset','moon'];
 const shIcon=s=>IC[SHI[s]];
-const TABS=[['today','Today'],['month','Month'],['quarter','Quarter'],['timeline','Timeline'],['doctors','Doctors'],['workload','Workload'],['alerts','Alerts']];
+const TABS=[['today','Today'],['month','Month'],['quarter','Quarter'],['timeline','Timeline'],['vacations','Vacations'],['doctors','Doctors'],['workload','Workload'],['alerts','Alerts']];
 const totalAlerts=()=>alertsFlat(Object.keys(S.months)).filter(a=>a.sv!=='info').length;
 
 /* ============ chrome ============ */
@@ -605,7 +656,7 @@ function renderNav(){
 function render(){
   applyLang();renderHeader();renderNav();
   const v=$('#view');const y=window.scrollY;const tl=$('.tlw');const tx=tl?[tl.scrollLeft,tl.scrollTop]:null;
-  v.innerHTML=({today:vToday,month:vMonth,quarter:vQuarter,timeline:vTimeline,doctors:vDoctors,workload:vWorkload,alerts:vAlerts}[U.tab])();
+  v.innerHTML=({today:vToday,month:vMonth,quarter:vQuarter,timeline:vTimeline,vacations:vVacations,doctors:vDoctors,workload:vWorkload,alerts:vAlerts}[U.tab])();
   const tl2=$('.tlw');if(tl2&&tx&&U.tab==='timeline'){tl2.scrollLeft=tx[0];tl2.scrollTop=tx[1]}
   window.scrollTo(0,y);
   $('#ftr').textContent=t('This is a demonstration with fictional data. No real people, numbers or emails.');
@@ -677,7 +728,7 @@ function vToday(){
   const night2={s:2,a:0,b:tmin(S.times[2][1])};
   const parts=[night2,...segs].sort((x,y)=>x.a-y.a);
   const nowPct=(now.getHours()*60+now.getMinutes())/1440*100;
-  h+=`<div class="card" style="margin-top:12px"><h3>${t('Day timeline')}</h3><div class="ruler">${parts.map(p=>`<i style="width:${(p.b-p.a)/14.4}%;background:var(--s${p.s})"></i>`).join('')}<span class="now" style="left:${nowPct}%"></span></div><div class="rl"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div>`;
+  h+=`<div class="card" style="margin-top:12px"><h3>${t('Day timeline')}</h3><div class="ruler">${parts.map(p=>`<i style="width:${(p.b-p.a)/14.4}%;background:var(--s${p.s})"></i>`).join('')}<span class="now" style="left:${nowPct}%"></span></div><div class="rl"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><div style="margin-top:8px">${legend()}</div></div>`;
   // roster
   h+=`<div class="grid g2" style="margin-top:12px"><div class="card"><h3>${t('Today\'s roster')}</h3>${[0,1,2].map(s=>`<div class="shc s${s} ${cur&&cur.ym===nx.ym&&cur.d===nx.d&&cur.s===s?'cur':''}"><div class="h"><span>${shIcon(s)} ${shName(s)}</span><span class="sub"><bdi>${S.times[s][0]}–${S.times[s][1]}</bdi></span></div>${DR[s].length?DR[s].map(id=>{const d=docById(id);return `<div class="dl">${av(d,'sm')}<div class="nm">${esc(nm(d))}<small>${specName(d)}</small></div>${contactBtns(d)}</div>`}).join(''):`<span class="pill err">${t('Nobody assigned')}</span>`}</div>`).join('')}
    <button class="btn sm" data-a="openday" data-ym="${nx.ym}" data-d="${nx.d}">${t('Open day')}</button></div>`;
@@ -685,8 +736,10 @@ function vToday(){
   const tmr=shiftDay(nx.ym,nx.d,1);
   const att=alertsFor(nx.ym).filter(a=>a.sv!=='info'&&((a.d===nx.d&&a.ym===nx.ym)||(a.d===tmr.d&&a.ym===tmr.ym)));
   const lv=S.docs.filter(d=>onLeave(d.id,isoD(nx.ym,nx.d)));
+  const tISO=isoD(nx.ym,nx.d),soonV=S.vacations.filter(v=>v.from>tISO&&v.from<=addDaysISO(tISO,14)).sort((a,b)=>a.from.localeCompare(b.from));
   h+=`<div style="display:flex;flex-direction:column;gap:12px"><div class="card"><h3>${t('Needs attention')}</h3>${att.length?att.map(a=>`<div class="al ${a.sv}" data-a="openday" data-ym="${a.ym}" data-d="${a.d}"><div class="tx"><b>${t(alertTitle(a))}</b><small>${esc(alertText(a))}</small></div></div>`).join(''):`<div class="pill ok">${t('All clear')}</div>`}</div>
-   <div class="card"><h3>${t('On leave today')}</h3>${lv.length?lv.map(d=>`<div class="dl">${av(d,'sm')}<div class="nm">${esc(nm(d))}</div></div>`).join(''):`<span class="sub">${t('Nobody on leave')}</span>`}</div></div></div>`;
+   <div class="card"><h3>${t('On leave today')}</h3>${lv.length?lv.map(d=>{const v=leaveOf(d.id,isoD(nx.ym,nx.d));return `<div class="dl">${av(d,'sm')}<div class="nm">${esc(nm(d))}<small>${t(VT[v.type].n)} · ${t('To')} ${dateMedISO(v.to)}</small></div></div>`}).join(''):`<span class="sub">${t('Nobody on leave')}</span>`}
+    ${soonV.length?`<div class="sec">${t('Starting soon')}</div>`+soonV.map(v=>{const d=docById(v.doc);return d?`<div class="dl">${av(d,'sm')}<div class="nm">${esc(nm(d))}<small>${t(VT[v.type].n)} · ${dateMedISO(v.from)} → ${dateMedISO(v.to)}</small></div></div>`:''}).join(''):''}</div></div></div>`;
   // strip
   h+=`<div class="card" style="margin-top:12px"><h3>${t('Upcoming 7 days')}</h3><div class="strip">${[0,1,2,3,4,5,6].map(i=>{const x=shiftDay(nx.ym,nx.d,i);const D=dayRec(x.ym,x.d);return `<div class="sd ${isWE(x.ym,x.d)?'we':''} ${i===0?'td':''}" data-a="openday" data-ym="${x.ym}" data-d="${x.d}">${wdName(dow(x.ym,x.d))}<b>${x.d}</b>${D?`<div class="dots">${[0,1,2].map(s=>`<i style="background:${D[s].length?`var(--s${s})`:'var(--err)'}"></i>`).join('')}</div>`:'<div class="sub">–</div>'}</div>`}).join('')}</div></div>`;
   return h;
@@ -732,7 +785,8 @@ function vQuarter(){
   const cov=tot?Math.round(filled/tot*100):0;
   let h=`<div class="bar"><div><h2 class="vt">${t('Quarterly overview')} · ${t('Q{0} {1}',[U.q.q+1,U.q.y])}</h2><div class="sub">${monthShort(yms[0])} – ${monthShort(yms[2])}</div></div><span class="sp"></span>
    <button class="btn" data-a="qprev">${LANG==='ar'?'›':'‹'}</button><button class="btn" data-a="qnext">${LANG==='ar'?'‹':'›'}</button><button class="btn sm" data-a="qtoday">${t('Jump to today')}</button></div>`;
-  h+=`<div class="grid g4"><div class="kpi"><b>${shifts}</b><span>${t('Shifts')}</span></div><div class="kpi ${cov<100?'err':'ok'}"><b>${cov}%</b><span>${t('Coverage')}</span></div><div class="kpi"><b>${nights}</b><span>${t('Night shifts')}</span></div><div class="kpi"><b>${we}</b><span>${t('Weekend shifts')}</span></div></div>`;
+  h+=`<div class="grid g4">${kpi(shifts,t('Shifts'),t('Doctor assignments – a shift with 2 doctors counts twice'))}${kpi(cov+'%',t('Coverage'),t('Shifts with at least one doctor ÷ all shifts'),cov<100?'err':'ok')}${kpi(nights,t('Night shifts'),t('Third (night) period, counted on the day it starts'))}${kpi(we,t('Weekend shifts'),t('Fridays and Saturdays'))}</div>
+   <div class="hint" style="margin-top:10px">${t('Each day has 3 stripes – morning, evening, night. Red stripe = nobody assigned. Red/gold dot or outline = alert on that day.')} <a href="#" data-a="about">${t('How numbers are calculated')}</a></div>${legend()}`;
   h+=`<div class="grid g3 qg" style="margin-top:12px">`;
   const today=ymd(new Date());
   yms.forEach(ym=>{
@@ -752,7 +806,7 @@ function vQuarter(){
   const rows=S.docs.map(d=>({d,m:yms.map(m=>stats(d.id,[m]).tot)})).map(r=>({...r,tot:r.m.reduce((a,b)=>a+b,0)})).sort((a,b)=>b.tot-a.tot);
   const mx=Math.max(1,...rows.map(r=>r.tot));
   const shade=['var(--navy2)','var(--teal)','var(--gold)'];
-  h+=`<div class="card" style="margin-top:12px"><h3>${t('Doctor load by month')}</h3><div class="wh2" style="margin-bottom:8px">${yms.map((m,i)=>`<span style="--c:${shade[i]}"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${shade[i]};margin-inline-end:5px"></i>${monthShort(m)}</span>`).join('')}</div>
+  h+=`<div class="card" style="margin-top:12px"><h3>${t('Doctor load by month')}</h3><div class="hint">${t("Each bar is a doctor's total shifts over the quarter; colours are months.")}</div><div class="wh2" style="margin-bottom:8px">${yms.map((m,i)=>`<span style="--c:${shade[i]}"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${shade[i]};margin-inline-end:5px"></i>${monthShort(m)}</span>`).join('')}</div>
    ${rows.map(r=>`<div class="wl ${r.tot>S.maxShifts*3?'over':''}"><div class="nm" data-a="opendoc" data-id="${r.d.id}" style="cursor:pointer">${av(r.d,'sm')}<span>${esc(nm(r.d))}</span></div><div class="sbar" style="width:${Math.max(4,r.tot/mx*100)}%">${r.m.map((v,i)=>`<i style="width:${r.tot?v/r.tot*100:0}%;background:${shade[i]}" title="${monthShort(yms[i])}: ${v}"></i>`).join('')}</div><div class="tt">${r.tot}</div></div>`).join('')}</div>`;
   return h;
 }
@@ -804,17 +858,80 @@ function vWorkload(){
   let rows=S.docs.map(d=>({d,st:stats(d.id,yms)}));
   const key=U.wsort;
   rows.sort((a,b)=>key==='name'?nm(a.d).localeCompare(nm(b.d),LANG):key==='nights'?b.st.sh[2]-a.st.sh[2]:key==='we'?b.st.we-a.st.we:b.st.tot-a.st.tot);
-  const vals=rows.map(r=>r.st.tot);const mean=vals.reduce((a,b)=>a+b,0)/Math.max(1,vals.length);
+  const vals=rows.map(r=>r.st.tot);const sum=vals.reduce((a,b)=>a+b,0);const mean=sum/Math.max(1,vals.length);
   const sd=Math.sqrt(vals.reduce((a,b)=>a+(b-mean)*(b-mean),0)/Math.max(1,vals.length));
   const bal=mean?Math.max(0,Math.round(100-sd/mean*100)):0;
   const mx=Math.max(1,...vals);const act=rows.filter(r=>r.st.tot>0);
   const hi=act.slice().sort((a,b)=>b.st.tot-a.st.tot)[0],lo=act.slice().sort((a,b)=>a.st.tot-b.st.tot)[0];
-  let h=`<div class="bar"><h2 class="vt">${t('Workload')}</h2><span class="sp"></span><div class="seg"><button class="${U.wscope==='month'?'on':''}" data-a="wscope" data-v="month">${t('Month')}</button><button class="${U.wscope==='quarter'?'on':''}" data-a="wscope" data-v="quarter">${t('Quarter')}</button></div></div>`;
+  let h=`<div class="bar"><h2 class="vt">${t('Workload')}</h2><span class="sp"></span><button class="btn sm" data-a="about">ⓘ ${t('How numbers are calculated')}</button><div class="seg"><button class="${U.wscope==='month'?'on':''}" data-a="wscope" data-v="month">${t('Month')}</button><button class="${U.wscope==='quarter'?'on':''}" data-a="wscope" data-v="quarter">${t('Quarter')}</button></div></div>`;
   h+=U.wscope==='month'?monthBar().replace(/<span class="sp"><\/span>$/,'')+'</div>':`<div class="sub">${t('Q{0} {1}',[U.q.q+1,U.q.y])}</div>`;
-  h+=`<div class="grid g4" style="margin:10px 0"><div class="kpi"><b>${vals.reduce((a,b)=>a+b,0)}</b><span>${t('Shifts')}</span></div><div class="kpi ${bal>=75?'ok':'err'}"><b>${bal}</b><span>${t('Balance score')}</span></div><div class="kpi"><b>${hi?esc(nm(hi.d).split(' ')[0]):'–'} · ${hi?hi.st.tot:0}</b><span>${t('Busiest')}</span></div><div class="kpi"><b>${lo?esc(nm(lo.d).split(' ')[0]):'–'} · ${lo?lo.st.tot:0}</b><span>${t('Lightest')}</span></div></div>`;
-  h+=`<div class="card"><div class="bar" style="margin-top:0"><div class="wh2"><span class="a">${t('Day')}</span><span class="b">${t('Eve')}</span><span class="c">${t('Nights')}</span></div><span class="sp"></span><select data-in="wsort" aria-label="${t('Sort by')}">${[['total','Total'],['name','Name'],['nights','Nights'],['we','Weekends']].map(x=>`<option value="${x[0]}" ${key===x[0]?'selected':''}>${t('Sort by')}: ${t(x[1])}</option>`).join('')}</select></div>`;
-  h+=rows.map(r=>`<div class="wl ${r.st.tot>S.maxShifts*mult?'over':''}"><div class="nm" data-a="opendoc" data-id="${r.d.id}" style="cursor:pointer">${av(r.d,'sm')}<span>${esc(nm(r.d))}</span></div><div><div class="sbar" style="width:${Math.max(3,r.st.tot/mx*100)}%">${r.st.sh.map((v,s)=>`<i style="width:${r.st.tot?v/r.st.tot*100:0}%;background:var(--s${s})"></i>`).join('')}</div><div class="sub" style="font-size:11px;margin-top:2px">${t('Nights')} ${r.st.sh[2]} · ${t('Weekends')} ${r.st.we} · ${r.st.hours}${t('h')}</div></div><div class="tt">${r.st.tot}</div></div>`).join('')+`</div>`;
+  const fn=x=>x?esc(nm(x.d)):'–';
+  h+=`<div class="grid g4" style="margin:10px 0">${kpi(sum,t('Shifts'),t('Total shifts in this period'))}${kpi(bal,t('Balance score'),(bal>=75?'✓ '+t('Balanced'):'▲ '+t('Uneven'))+' · '+t('100 = perfectly even · below 75 = uneven'),bal>=75?'ok':'err')}${kpi(hi?hi.st.tot:0,t('Busiest'),fn(hi))}${kpi(lo?lo.st.tot:0,t('Lightest'),fn(lo)+' · '+t('Fewest shifts among doctors who work'))}</div>`;
+  h+=`<div class="card"><div class="bar" style="margin-top:0"><div class="seg"><button class="${U.wview==='chart'?'on':''}" data-a="wview" data-v="chart">${t('Chart')}</button><button class="${U.wview==='table'?'on':''}" data-a="wview" data-v="table">${t('Table')}</button></div><span class="sp"></span><select data-in="wsort" aria-label="${t('Sort by')}">${[['total','Total'],['name','Name'],['nights','Nights'],['we','Weekends']].map(x=>`<option value="${x[0]}" ${key===x[0]?'selected':''}>${t('Sort by')}: ${t(x[1])}</option>`).join('')}</select></div>`;
+  if(U.wview==='table'){
+    h+=`<div class="tbw"><table class="tb"><thead><tr><th>${t('Name')}</th><th>${t('Morning')}</th><th>${t('Evening')}</th><th>${t('Night')}</th><th>${t('Total')}</th><th>${t('Weekends')}</th><th>${t('Hours')}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(nm(r.d))}</td><td class="n">${r.st.sh[0]}</td><td class="n">${r.st.sh[1]}</td><td class="n">${r.st.sh[2]}</td><td class="n">${r.st.tot}</td><td class="n">${r.st.we}</td><td class="n">${r.st.hours}</td></tr>`).join('')}</tbody></table></div></div>`;
+    return h;
+  }
+  h+=`<div class="hint">${t('Each bar is one doctor. Colours show shift type; numbers inside are shift counts. The dashed line is the average.')} ${t('Average: {0} shifts',mean.toFixed(1))}</div><div class="wh2" style="margin-bottom:6px"><span class="a">${t('Morning')}</span><span class="b">${t('Evening')}</span><span class="c">${t('Night')}</span></div>`;
+  h+=rows.map(r=>`<div class="wl ${r.st.tot>S.maxShifts*mult?'over':''}"><div class="nm" data-a="opendoc" data-id="${r.d.id}" style="cursor:pointer">${av(r.d,'sm')}<span>${esc(nm(r.d))}</span></div><div><div class="bw"><div class="avg" style="inset-inline-start:${(mean/mx*100).toFixed(1)}%"></div><div class="sbar" style="width:${Math.max(3,r.st.tot/mx*100)}%">${r.st.sh.map((v,s)=>`<i class="s${s}" style="width:${r.st.tot?v/r.st.tot*100:0}%;background:var(--s${s})" title="${shName(s)}: ${v}">${v>0&&r.st.tot&&v/r.st.tot>=.12?v:''}</i>`).join('')}</div></div><div class="sub" style="font-size:11px;margin-top:2px">${t('Nights')} ${r.st.sh[2]} · ${t('Weekends')} ${r.st.we} · ${r.st.hours}${t('h')}</div></div><div class="tt">${r.st.tot}</div></div>`).join('')+`</div>`;
   return h;
+}
+
+/* ============ VACATIONS ============ */
+function vacLegend(){return `<div class="vleg">${Object.keys(VT).map(k=>`<span><b style="background:var(--v-${k})">${vtl(k)}</b>${t(VT[k].n)}</span>`).join('')}</div>`}
+function vtag(k){return `<span class="vtag" style="background:var(--v-${k})">${vtl(k)} · ${t(VT[k].n)}</span>`}
+function daysIn(v,prefix){return dRange(v.from,v.to).filter(x=>x.startsWith(prefix)).length}
+function vVacations(){
+  const ym=U.month,yr=String(parseYM(ym).y);
+  const now=ymd(nowDate());const tISO=isoD(now.ym,now.d);
+  const vs=S.vacations;
+  const today=vs.filter(v=>v.from<=tISO&&tISO<=v.to);
+  const soon=vs.filter(v=>v.from>tISO&&v.from<=addDaysISO(tISO,14));
+  const mDays=vs.reduce((a,v)=>a+daysIn(v,ym),0);
+  const pend=vs.filter(v=>v.status==='pending').length;
+  const clashes=vs.filter(v=>shiftsInRange(v.doc,v.from,v.to).length).length;
+  let h=`<div class="bar"><div><h2 class="vt">${t('Vacations')}</h2><div class="sub">${t('Who is away, when, and how it affects the roster')}</div></div><span class="sp"></span><button class="btn sm" data-a="about">ⓘ ${t('How numbers are calculated')}</button><button class="btn p" data-a="vacnew">+ ${t('Add vacation')}</button></div>`;
+  h+=`<div class="grid g4">${kpi(today.length,t('On leave today'),t('Doctors with an approved or pending vacation today'))}${kpi(soon.length,t('Starting in the next 14 days'),t('Vacations whose first day is within 14 days'))}${kpi(mDays,t('Days off this month'),t('Sum of vacation days of all doctors in {0}',monthName(ym)))}${kpi(pend+' · '+clashes,t('Pending approval')+' · '+t('Roster clashes'),t('Pending requests · vacations that overlap a roster shift'),clashes?'err':'')}</div>`;
+  h+=`<div class="bar"><div class="seg">${[['planner','Planner'],['list','List'],['balance','Balances']].map(x=>`<button class="${U.vtab===x[0]?'on':''}" data-a="vtab" data-v="${x[0]}">${t(x[1])}</button>`).join('')}</div><span class="sp"></span></div>`;
+  h+=monthBar().replace(/^<div class="bar">/,'<div class="bar" style="margin-top:0">')+'</div>';
+  if(U.vtab==='planner'){
+    const M=S.months[ym],n=dim(ym),tdy=ymd(new Date());
+    h+=vacLegend()+`<div class="hint">${t('Each coloured cell is a day off (letter = type). Faded = pending approval. Red outline = the doctor also has a roster shift that day. Dot = has a shift. Tap a cell to open it.')}</div>`;
+    let g=`<div class="tlw"><div class="tl" style="grid-template-columns:150px repeat(${n},30px)"><div class="c hd nmc">${t('Doctors')}</div>`;
+    for(let d=1;d<=n;d++)g+=`<div class="c hd ${isWE(ym,d)?'we':''} ${tdy.ym===ym&&tdy.d===d?'td':''}">${d}<small>${wdName(dow(ym,d)).slice(0,LANG==='ar'?3:1)}</small></div>`;
+    S.docs.forEach(doc=>{
+      g+=`<div class="c nmc" data-a="opendoc" data-id="${doc.id}">${av(doc,'sm')}<span>${esc(nm(doc))}</span></div>`;
+      for(let d=1;d<=n;d++){
+        const iso=isoD(ym,d),v=leaveOf(doc.id,iso),D=M?M.days[d-1]:null,onS=D&&D.some(a=>a.includes(doc.id));
+        const cls=(isWE(ym,d)?'we ':'')+(tdy.ym===ym&&tdy.d===d?'td ':'');
+        if(v)g+=`<div class="c vc ${onS?'clash':''} ${v.status==='pending'?'pend':''} ${cls}" style="background-color:var(--v-${v.type})" data-a="vcell" data-vid="${v.id}" title="${esc(nm(doc))} · ${t(VT[v.type].n)} · ${t(v.status==='pending'?'Pending':'Approved')}">${vtl(v.type)}${onS?'!':''}</div>`;
+        else g+=`<div class="c em vq ${cls}" data-a="vempty" data-id="${doc.id}" data-date="${iso}">${onS?'<i class="dot"></i>':''}</div>`;
+      }
+    });
+    return h+g+`</div></div>`;
+  }
+  if(U.vtab==='list'){
+    let list=vs.filter(v=>(!U.vdoc||v.doc===U.vdoc)&&(U.vtype==='all'||v.type===U.vtype)&&(v.from.startsWith(yr)||v.to.startsWith(yr))).sort((a,b)=>a.from.localeCompare(b.from));
+    h+=`<div class="bar" style="margin-top:0"><select data-in="vdoc" aria-label="${t('Doctor')}"><option value="">${t('All doctors')}</option>${S.docs.map(d=>`<option value="${d.id}" ${U.vdoc===d.id?'selected':''}>${esc(nm(d))}</option>`).join('')}</select><select data-in="vtype" aria-label="${t('Type')}"><option value="all">${t('All types')}</option>${Object.keys(VT).map(k=>`<option value="${k}" ${U.vtype===k?'selected':''}>${t(VT[k].n)}</option>`).join('')}</select><span class="sub">${yr}</span></div>`;
+    if(!list.length)return h+`<div class="card empty">${t('No vacations found')}</div>`;
+    return h+list.map(v=>{const d=docById(v.doc);if(!d)return'';const n=dRange(v.from,v.to).length,c=shiftsInRange(v.doc,v.from,v.to).length;
+      return `<div class="vcard" style="--vcol:var(--v-${v.type})" data-a="vacedit" data-vid="${v.id}">${av(d)}<div class="nm"><b>${esc(nm(d))}</b><span class="sub">${dateMedISO(v.from)} → ${dateMedISO(v.to)} · ${n} ${t('days')}</span><div class="mt">${vtag(v.type)}<span class="pill ${v.status==='pending'?'warn':'ok'}">${t(v.status==='pending'?'Pending':'Approved')}</span>${c?`<span class="pill err">▲ ${t('{0} roster shifts fall in this period',c)}</span>`:`<span class="pill info">${t('No roster clashes')}</span>`}</div>${v.note?`<div class="sub" style="margin-top:4px">${esc(v.note)}</div>`:''}</div></div>`}).join('');
+  }
+  const ent=S.annualDays;
+  const rows=S.docs.map(d=>{const mine=vs.filter(v=>v.doc===d.id);const used=mine.filter(v=>v.type==='annual'&&v.status==='approved').reduce((a,v)=>a+daysIn(v,yr),0);const pd=mine.filter(v=>v.type==='annual'&&v.status==='pending').reduce((a,v)=>a+daysIn(v,yr),0);const other=mine.filter(v=>v.type!=='annual').reduce((a,v)=>a+daysIn(v,yr),0);return {d,used,pend:pd,other,rem:ent-used}}).sort((a,b)=>a.rem-b.rem);
+  h+=`<div class="hint">${t('Leave balance')} ${yr}: ${t('Entitlement')} ${ent} ${t('days')} − ${t('Used')} (${t('Annual leave')}, ${t('Approved')}). ${t('Sick, training and other leave do not reduce the balance.')}</div><div class="card">`;
+  h+=rows.map(r=>`<div class="wl" style="grid-template-columns:minmax(110px,170px) 1fr 70px"><div class="nm" data-a="opendoc" data-id="${r.d.id}" style="cursor:pointer">${av(r.d,'sm')}<span>${esc(nm(r.d))}</span></div><div><div class="lvbar ${r.rem<0?'over':''}"><i style="width:${Math.min(100,r.used/Math.max(1,ent)*100)}%"></i></div><div class="sub" style="font-size:11px;margin-top:2px">${t('Used')} ${r.used}/${ent}${r.pend?` · ${t('Pending')} ${r.pend}`:''}${r.other?` · ${t('Other leave')} ${r.other}`:''}</div></div><div class="tt" style="${r.rem<0?'color:var(--err)':''}">${r.rem<0?'▲ ':''}${r.rem}<div class="sub" style="font-size:10px;font-weight:400">${r.rem<0?t('Over entitlement'):t('Remaining')}</div></div></div>`).join('')+`</div>`;
+  return h;
+}
+function vacSummary(){
+  const el=$('#vsum');if(!el)return;
+  const id=$('#vf_doc').value,a=$('#vf_from').value,b=$('#vf_to').value;
+  if(!a||!b){el.innerHTML='';return}
+  if(a>b){el.innerHTML=`<span class="pill err">${t('From date must be before To date')}</span>`;return}
+  const days=dRange(a,b).length,cl=shiftsInRange(id,a,b);
+  const editing=U.sheets[U.sheets.length-1].p.id;
+  const ov=S.vacations.some(v=>v.doc===id&&v.id!==editing&&v.from<=b&&a<=v.to);
+  el.innerHTML=`<span class="pill info">${days} ${t('days')}</span> `+(cl.length?`<span class="pill err">▲ ${t('{0} roster shifts fall in this period',cl.length)}</span><div class="sub" style="margin-top:4px">${cl.slice(0,6).map(c=>dateMed(c.ym,c.d)+' · '+shName(c.s)).join(' | ')}${cl.length>6?' …':''}</div>`:`<span class="pill ok">✓ ${t('No roster clashes')}</span>`)+(ov?` <span class="pill warn">${t('Overlaps another vacation of this doctor')}</span>`:'');
 }
 
 /* ============ ALERTS ============ */
@@ -839,6 +956,7 @@ function renderSheet(){
   if(!top){$('#ovh').innerHTML='';return}
   const f=SHEETS[top.t];$('#ovh').innerHTML=f(top.p||{});
   const ps=$('#psearch');if(ps&&keepSearch){ps.value=keepSearch;filterPick(keepSearch)}
+  if(top.t==='vac')vacSummary();
 }
 const SHEETS={
  day(p){
@@ -877,15 +995,15 @@ const SHEETS={
   let cal='';
   if(M){const first=dow(ym,1);cal=`<div class="mini-cal">`+[0,1,2,3,4,5,6].map(w=>`<div class="w">${wdName(w).slice(0,LANG==='ar'?4:2)}</div>`).join('')+'<div></div>'.repeat(first);
    for(let x=1;x<=dim(ym);x++){const D=M.days[x-1];const s=[0,1,2].find(i=>D[i].includes(d.id));const lv=onLeave(d.id,isoD(ym,x));cal+=`<div class="d ${s!==undefined?'s'+s:''} ${lv?'lv':''}" data-a="openday" data-ym="${ym}" data-d="${x}">${x}</div>`}cal+='</div>'}
-  const leaves=(S.leaves[d.id]||[]).slice().sort();
+  const vl=S.vacations.filter(v=>v.doc===d.id).sort((a,b)=>a.from.localeCompare(b.from));
   const nx=nextShiftOf(d.id);
   const b=`<div class="dl" style="padding-top:0">${av(d)}<div class="nm"><b style="font-size:18px">${esc(nm(d))}</b><small>${specName(d)}</small></div></div>
    <div class="bar">${contactBtns(d)}<span class="sub"><bdi>${esc(d.phone)}</bdi><br><bdi>${esc(d.email)}</bdi></span><span class="sp"></span>${U.unlocked?`<button class="btn sm" data-a="docedit" data-id="${d.id}">${t('Edit contact')}</button>`:''}</div>
    <div class="grid g4" style="grid-template-columns:repeat(4,1fr)"><div class="kpi"><b>${st.tot}</b><span>${t('Shifts')}</span></div><div class="kpi"><b>${st.sh[2]}</b><span>${t('Nights')}</span></div><div class="kpi"><b>${st.we}</b><span>${t('Weekends')}</span></div><div class="kpi"><b>${st.hours}</b><span>${t('Hours')}</span></div></div>
    ${nx?`<div class="sub" style="margin-top:8px">${t('Next:')} ${dateMed(nx.ym,nx.d)} · ${shName(nx.s)}</div>`:''}
    <div class="sec">${monthName(ym)}</div>${cal}
-   <div class="sec">${t('Leave')}</div>${leaves.length?`<div>${leaves.map(l=>`<span class="pill err" style="margin:2px">${l}${U.unlocked?` <a href="#" data-a="rmleave" data-id="${d.id}" data-date="${l}" style="color:inherit;text-decoration:none;padding:0 4px">✕</a>`:''}</span>`).join('')}</div>`:`<span class="sub">${t('Nobody on leave')}</span>`}
-   ${U.unlocked?`<div class="two" style="margin-top:8px"><div><label class="f">${t('From')}</label><input type="date" id="lf"></div><div><label class="f">${t('To')}</label><input type="date" id="lt"></div></div><button class="btn sm" style="margin-top:8px" data-a="addleave" data-id="${d.id}">+ ${t('Add leave')}</button>`:''}`;
+   <div class="sec">${t('Vacations')}</div>${vl.length?vl.map(v=>`<div class="pr pick" data-a="vacedit" data-vid="${v.id}">${vtag(v.type)}<div class="nm"><small style="display:inline">${dateMedISO(v.from)} → ${dateMedISO(v.to)}</small></div><span class="pill ${v.status==='pending'?'warn':'ok'}">${t(v.status==='pending'?'Pending':'Approved')}</span></div>`).join(''):`<span class="sub">${t('No vacations found')}</span>`}
+   <div style="margin-top:8px"><button class="btn sm" data-a="vacnew" data-doc="${d.id}">+ ${t('Add vacation')}</button></div>`;
   return sheetFrame(esc(nm(d)),b);
  },
  docedit(p){
@@ -900,11 +1018,30 @@ const SHEETS={
   return sheetFrame(t('Assign {0}',nm(d)),`<div class="sub">${dateLong(p.ym,p.d)}</div><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">${[0,1,2].map(s=>`<button class="btn" style="justify-content:flex-start" data-a="assignto" data-ym="${p.ym}" data-d="${p.d}" data-s="${s}" data-id="${p.id}">${shIcon(s)} ${shName(s)} <bdi class="sub">${S.times[s][0]}–${S.times[s][1]}</bdi><span class="sp"></span>${D[s].length?`<span class="sub">${D[s].map(i=>esc(nm(docById(i)))).join(', ')}</span>`:`<span class="pill err">${t('Nobody assigned')}</span>`}</button>`).join('')}
    <button class="btn ${lv?'d':''}" data-a="toggleleave" data-ym="${p.ym}" data-d="${p.d}" data-id="${p.id}">${lv?t('Remove leave'):t('Mark leave on this day')}</button></div>`);
  },
+ vac(p){
+  const ex=p.id?S.vacations.find(x=>x.id===p.id):null;
+  const nw=ymd(nowDate()),tdy=isoD(nw.ym,nw.d);
+  const v=ex||{doc:p.doc||S.docs[0].id,type:'annual',from:p.from||tdy,to:p.from||tdy,status:'approved',note:''};
+  const ro=!U.unlocked,dis=ro?'disabled':'';
+  return sheetFrame(t(ex?'Edit vacation':'Add vacation'),`${ro?`<div class="pill warn" style="margin-bottom:8px">${t('Locked – view only')}</div> <button class="btn sm" data-a="askpin">${t('Unlock editing')}</button>`:''}
+   <label class="f">${t('Doctor')}</label><select id="vf_doc" data-in="vacchg" style="width:100%" ${dis}>${S.docs.map(d=>`<option value="${d.id}" ${v.doc===d.id?'selected':''}>${esc(nm(d))}</option>`).join('')}</select>
+   <div class="two"><div><label class="f">${t('Type')}</label><select id="vf_type" style="width:100%" ${dis}>${Object.keys(VT).map(k=>`<option value="${k}" ${v.type===k?'selected':''}>${t(VT[k].n)}</option>`).join('')}</select></div>
+   <div><label class="f">${t('Status')}</label><select id="vf_st" style="width:100%" ${dis}><option value="approved" ${v.status==='approved'?'selected':''}>${t('Approved')}</option><option value="pending" ${v.status==='pending'?'selected':''}>${t('Pending')}</option></select></div></div>
+   <div class="two"><div><label class="f">${t('From')}</label><input type="date" id="vf_from" data-in="vacchg" value="${v.from}" ${dis}></div><div><label class="f">${t('To')}</label><input type="date" id="vf_to" data-in="vacchg" value="${v.to}" ${dis}></div></div>
+   <label class="f">${t('Note')}</label><input type="text" id="vf_note" value="${esc(v.note||'')}" ${dis}>
+   <div id="vsum" style="margin-top:12px"></div>
+   ${ro?'':`<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="vf_clr" style="width:20px;height:20px"> ${t('Remove doctor from conflicting shifts')}</label>
+   <div class="bar" style="margin-top:16px"><button class="btn p" data-a="vacsave" data-vid="${ex?ex.id:''}">${t('Save')}</button>${ex?`<button class="btn d" data-a="vacdel" data-vid="${ex.id}">${t('Remove')}</button>`:''}</div>`}`);
+ },
+ about(){
+  const A=ABOUT[LANG];
+  return sheetFrame(t('About & glossary'),`<div class="about"><p>${A.intro}</p><div class="sec">${t('Views')}</div><ul>${A.views.map(x=>`<li><b>${x[0]}</b> — ${x[1]}</li>`).join('')}</ul><p>${A.edit}</p><div class="sec">${t('How numbers are calculated')}</div>${A.gloss.map(g=>`<div class="pr"><div class="nm">${g[0]}<small style="white-space:normal">${g[1]}</small></div></div>`).join('')}</div>`,true);
+ },
  pin(){return sheetFrame(t('Unlock editing'),`<p>${t('Enter PIN to edit')}</p><input type="password" id="pin" inputmode="numeric" autocomplete="off" placeholder="${t('PIN')}" maxlength="12" style="text-align:center;font-size:22px;letter-spacing:.3em"><div id="pinerr" class="pill err hide" style="margin-top:8px">${t('Wrong PIN')}</div><div class="bar"><button class="btn p" data-a="pinok" style="flex:1">${t('Unlock')}</button></div><p class="sub">${t('Demo PIN is 1234 (changeable in Settings). This is a demo lock only, not real security.')}</p>`)},
  more(){
   const ac=totalAlerts();
-  return sheetFrame(t('More'),[['doctors','Doctors'],['workload','Workload'],['alerts','Alerts']].map(x=>`<div class="pr pick" data-a="tab" data-v="${x[0]}"><span style="width:26px;color:var(--teal)">${IC[x[0]]}</span><div class="nm">${t(x[1])}</div>${x[0]==='alerts'&&ac?`<span class="bdg">${ac}</span>`:''}</div>`).join('')+
-   `<div class="pr pick" data-a="settings"><span style="width:26px;color:var(--teal)">${IC.gear}</span><div class="nm">${t('Settings')}</div></div><div class="pr pick" data-a="logsheet"><span style="width:26px;color:var(--teal)">${IC.timeline}</span><div class="nm">${t('Change log')}</div></div><div class="pr pick" data-a="share"><span style="width:26px;color:var(--teal)">${IC.mail}</span><div class="nm">${t('Share link')}</div></div><div class="pr pick" data-a="print"><span style="width:26px;color:var(--teal)">${IC.month}</span><div class="nm">${t('Print / PDF')}</div></div>`);
+  return sheetFrame(t('More'),[['vacations','Vacations'],['doctors','Doctors'],['workload','Workload'],['alerts','Alerts']].map(x=>`<div class="pr pick" data-a="tab" data-v="${x[0]}"><span style="width:26px;color:var(--teal)">${IC[x[0]]}</span><div class="nm">${t(x[1])}</div>${x[0]==='alerts'&&ac?`<span class="bdg">${ac}</span>`:''}</div>`).join('')+
+   `<div class="pr pick" data-a="settings"><span style="width:26px;color:var(--teal)">${IC.gear}</span><div class="nm">${t('Settings')}</div></div><div class="pr pick" data-a="about"><span style="width:26px;color:var(--teal)">${IC.alerts}</span><div class="nm">${t('About & glossary')}</div></div><div class="pr pick" data-a="logsheet"><span style="width:26px;color:var(--teal)">${IC.timeline}</span><div class="nm">${t('Change log')}</div></div><div class="pr pick" data-a="share"><span style="width:26px;color:var(--teal)">${IC.mail}</span><div class="nm">${t('Share link')}</div></div><div class="pr pick" data-a="print"><span style="width:26px;color:var(--teal)">${IC.month}</span><div class="nm">${t('Print / PDF')}</div></div>`);
  },
  log(){return sheetFrame(t('Change log'),S.log.length?S.log.map(l=>`<div class="pr"><div class="nm">${esc(l[LANG])}<small>${new Date(l.ts).toLocaleString(LOC())}</small></div></div>`).join(''):`<div class="empty">${t('No changes yet')}</div>`)},
  sim(){const n=nowDate();const dv=U.sim?U.sim.date:`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;const tv=U.sim&&U.sim.time?U.sim.time:`${pad(n.getHours())}:${pad(n.getMinutes())}`;
@@ -918,6 +1055,7 @@ const SHEETS={
   <div class="bar"><span>${t('Theme')}</span><span class="sp"></span><div class="seg">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(x=>`<button class="${S.theme===x[0]?'on':''}" data-a="settheme" data-v="${x[0]}">${t(x[1])}</button>`).join('')}</div></div>
   ${ed?'':`<div class="pill warn" style="margin-top:10px">${t('Unlock editing first')}</div> <button class="btn sm" data-a="askpin">${t('Unlock editing')}</button>`}
   <div class="sec">${t('Rules')}</div>
+  <div class="two"><div><label class="f">${t('Annual leave entitlement (days / year)')}</label><input type="number" id="r_ad" min="0" max="120" value="${S.annualDays}" ${dis}></div><div></div></div>
   <div class="two"><div><label class="f">${t('Max shifts per doctor / month')}</label><input type="number" id="r_ms" min="1" max="31" value="${S.maxShifts}" ${dis}></div><div><label class="f">${t('Max consecutive days')}</label><input type="number" id="r_mc" min="1" max="14" value="${S.maxConsec}" ${dis}></div></div>
   <div class="sec">${t('Shift times')}</div>
   ${[0,1,2].map(s=>`<div class="two"><div><label class="f">${shName(s)} · ${t('Start')}</label><input type="time" id="t${s}a" value="${S.times[s][0]}" ${dis}></div><div><label class="f">${t('End')}</label><input type="time" id="t${s}b" value="${S.times[s][1]}" ${dis}></div></div>`).join('')}
@@ -937,10 +1075,21 @@ const SHEETS={
    <button class="btn d" data-a="resetdec" ${dis}>${t('Reset December to the original roster')}</button>
    <button class="btn d" data-a="regen" ${dis}>${t('Regenerate this month from pattern')} (${monthShort(U.month)})</button>
    <button class="btn d" data-a="resetall">${t('Reset everything')}</button></div>
-  <div class="sec">${t('About')}</div><p class="sub">${t('This is a demonstration with fictional data. No real people, numbers or emails.')}</p>`);
+  <div class="sec">${t('About')}</div><button class="btn sm" data-a="about">ⓘ ${t('About & glossary')}</button><p class="sub">${t('This is a demonstration with fictional data. No real people, numbers or emails.')}</p>`);
  }
 };
 
+
+const ABOUT={
+ar:{intro:'لوحة قيادة المناوبات هي تطبيق ويب تفاعلي يعرض جدول مناوبات الأطباء الشهري موزّعاً على ثلاث فترات يومية: صباحية (07:30–15:30)، ومسائية (15:30–23:30)، وليلية (23:30–07:30). تعمل على الجوال والحاسب بملف واحد دون تثبيت أو إنترنت، وتدعم العربية والإنجليزية والوضعين الفاتح والداكن. جميع الأسماء وأرقام الجوال والبريد الإلكتروني فيها وهمية لأغراض العرض فقط.',
+ views:[['اليوم','من هو المناوب الآن ومن التالي، والوقت المتبقي لانتهاء المناوبة، ومن هم في إجازة، مع أزرار الاتصال والبريد.'],['الشهر','تقويم الشهر بعرض شبكة أو قائمة مع إمكانية الطباعة.'],['الربع','ثلاثة أشهر جنباً إلى جنب مع التغطية والتنبيهات وعبء كل طبيب.'],['الجدول الزمني','الأطباء في صفوف والأيام في أعمدة لرؤية توزيع المناوبات بنظرة واحدة.'],['الإجازات','مخطط الإجازات وقائمة الطلبات ورصيد كل طبيب، مع كشف تعارض الإجازة مع المناوبات.'],['الأطباء','بطاقة لكل طبيب: التخصص وبيانات التواصل وتقويمه الشهري.'],['توزيع العمل','عدد مناوبات كل طبيب (صباحي/مسائي/ليلي) ومؤشر التوازن والمتوسط.'],['التنبيهات','الفجوات والتعارضات والإجازات المتقاطعة وغياب الراحة بعد المناوبة الليلية.']],
+ edit:'<b>التعديل:</b> اضغط على أيقونة القفل وأدخل الرمز التجريبي 1234، ثم أضف أو استبدل أو بدّل أو احذف أي مناوب، وسجّل الإجازات، وعدّل بيانات الأطباء. يمكن التراجع عن أي تعديل ويُحفظ سجل بالتغييرات. التعديلات تُحفظ على نفس الجهاز فقط؛ للمشاركة استخدم التصدير من الإعدادات.',
+ gloss:[['التغطية','نسبة المناوبات التي فيها طبيب واحد على الأقل من إجمالي المناوبات (3 مناوبات × عدد أيام الشهر). 100% تعني لا توجد فجوات.'],['مناوبات','عدد التكليفات. المناوبة المعززة بطبيبين تُحسب مرتين.'],['مناوبات ليلية','الفترة الثالثة (23:30–07:30) وتُحسب على اليوم الذي تبدأ فيه.'],['مناوبات نهاية الأسبوع','المناوبات التي تقع يومي الجمعة والسبت.'],['مؤشر التوازن','100 − (الانحراف المعياري ÷ المتوسط × 100). كلما اقترب من 100 كان توزيع المناوبات بين الأطباء أعدل؛ أقل من 75 يعني توزيعاً غير متوازن.'],['الساعات','عدد المناوبات × مدة المناوبة (8 ساعات افتراضياً).'],['الخط المتقطع','متوسط عدد المناوبات للطبيب في الفترة المعروضة.'],['رصيد الإجازات','المستحق السنوي − الأيام المستخدمة من الإجازة الاعتيادية المعتمدة. الإجازات المرضية والدورات والأخرى لا تخصم من الرصيد.'],['التنبيهات','خطأ: فجوة أو تعارض أو طبيب في إجازة. تحذير: لا راحة بعد الليل أو تجاوز حد المناوبات/الأيام المتتالية. معلومة: مناوبة معززة بطبيبين.'],['معتمد / مُولَّد','ديسمبر 2026 مأخوذ من الجدول الأصلي؛ الأشهر الأخرى مُولَّدة تلقائياً لأغراض العرض.']]},
+en:{intro:'The On-Call Command Center is an interactive web app that shows the monthly doctors\' on-call roster across three daily periods: morning (07:30–15:30), evening (15:30–23:30) and night (23:30–07:30). It runs from a single file on phone or desktop with no install or internet, in Arabic or English, light or dark. All names, phone numbers and e-mails are fictional and for demonstration only.',
+ views:[['Today','Who is on duty now and next, time left in the shift, who is on leave, with call and e-mail buttons.'],['Month','The month calendar as a grid or list, printable.'],['Quarter','Three months side by side with coverage, alerts and each doctor\'s load.'],['Timeline','Doctors in rows and days in columns to see the whole month at a glance.'],['Vacations','A leave planner, request list and per-doctor balance, with clash detection against the roster.'],['Doctors','A card per doctor: specialty, contact details and monthly calendar.'],['Workload','Shifts per doctor (morning/evening/night), balance score and the average line.'],['Alerts','Gaps, double-bookings, leave clashes and missing rest after night shifts.']],
+ edit:'<b>Editing:</b> tap the lock icon and enter the demo PIN 1234, then add, replace, swap or remove doctors on any shift, record vacations and edit doctor details. Every edit can be undone and is written to a change log. Edits are saved on this device only; use Export in Settings to share.',
+ gloss:[['Coverage','Share of shifts that have at least one doctor out of all shifts (3 shifts × days in the month). 100% means no gaps.'],['Shifts','Number of assignments. A reinforced shift with 2 doctors counts twice.'],['Night shifts','The third period (23:30–07:30), counted on the day it starts.'],['Weekend shifts','Shifts that fall on Friday or Saturday.'],['Balance score','100 − (standard deviation ÷ average × 100). Closer to 100 means shifts are shared more fairly; below 75 means uneven.'],['Hours','Number of shifts × shift length (8 hours by default).'],['Dashed line','The average number of shifts per doctor in the period shown.'],['Leave balance','Yearly entitlement − approved annual-leave days used. Sick, training and other leave do not reduce it.'],['Alerts','Error: gap, double-booking or doctor on leave. Warning: no rest after night, or shift/consecutive-day limit exceeded. Info: reinforced shift with 2 doctors.'],['Official / Projected','December 2026 comes from the original roster; other months are auto-generated for the demo.']]}
+};
 /* ============ pin ============ */
 function askPin(){if(U.sheets.length&&U.sheets[U.sheets.length-1].t==='pin')return;pushSheet({t:'pin'});setTimeout(()=>{const e=$('#pin');e&&e.focus()},60)}
 
@@ -990,7 +1139,7 @@ const ACT={
  tlcell(el){const ym=el.dataset.ym,d=+el.dataset.d,s=+el.dataset.s,id=el.dataset.id;if(U.swap)return swapTarget(ym,d,s,id);if(U.unlocked)pushSheet({t:'assign',p:{ym,d,id}});else openDay(ym,d)},
  tlempty(el){if(U.swap){toast(t('Nothing here to swap'),1);return}if(U.unlocked)pushSheet({t:'assign',p:{ym:el.dataset.ym,d:+el.dataset.d,id:el.dataset.id}});else openDay(el.dataset.ym,+el.dataset.d)},
  assignto(el){const ym=el.dataset.ym,d=+el.dataset.d,s=+el.dataset.s,id=el.dataset.id;popSheet();opAdd(ym,d,s,id)},
- toggleleave(el){const id=el.dataset.id,date=isoD(el.dataset.ym,+el.dataset.d);const has=onLeave(id,date);popSheet();mutate(has?'Leave removed for {0}':'Leave added for {0}',[nmPair(docById(id))],()=>{const l=S.leaves[id]=S.leaves[id]||[];if(has)S.leaves[id]=l.filter(x=>x!==date);else l.push(date)})},
+ toggleleave(el){const id=el.dataset.id,date=isoD(el.dataset.ym,+el.dataset.d);const v=leaveOf(id,date);popSheet();mutate(v?'Vacation removed for {0}':'Vacation added for {0}',[nmPair(docById(id))],()=>{if(v)removeDay(v,date);else S.vacations.push({id:'v'+Date.now(),doc:id,type:'annual',from:date,to:date,note:'',status:'approved'})})},
  addpick(el){pushSheet({t:'pick',p:{ym:el.dataset.ym,d:+el.dataset.d,s:+el.dataset.s}})},
  replpick(el){pushSheet({t:'pick',p:{ym:el.dataset.ym,d:+el.dataset.d,s:+el.dataset.s,old:el.dataset.id}})},
  pickdoc(el){const top=U.sheets[U.sheets.length-1].p;const id=el.dataset.id;popSheet();if(top.old){if(top.old!==id)opReplace(top.ym,top.d,top.s,top.old,id)}else opAdd(top.ym,top.d,top.s,id)},
@@ -1008,12 +1157,26 @@ const ACT={
   if(id)mutate('Contact updated for {0}',[{ar,en}],()=>Object.assign(docById(id),rec));
   else mutate('Doctor added: {0}',[{ar,en}],()=>S.docs.push(Object.assign({id:'d'+Date.now()},rec)));
  },
- docdel(el){const id=el.dataset.id;const d=docById(id);U.confirmFn=()=>{closeSheets();mutate('Doctor deleted: {0}',[nmPair(d)],()=>{S.docs=S.docs.filter(x=>x.id!==id);Object.values(S.months).forEach(M=>M.days.forEach(D=>{for(let s=0;s<3;s++)D[s]=D[s].filter(x=>x!==id)}));delete S.leaves[id]})};pushSheet({t:'confirm',p:{msg:nm(d)}})},
+ docdel(el){const id=el.dataset.id;const d=docById(id);U.confirmFn=()=>{closeSheets();mutate('Doctor deleted: {0}',[nmPair(d)],()=>{S.docs=S.docs.filter(x=>x.id!==id);Object.values(S.months).forEach(M=>M.days.forEach(D=>{for(let s=0;s<3;s++)D[s]=D[s].filter(x=>x!==id)}));S.vacations=S.vacations.filter(v=>v.doc!==id)})};pushSheet({t:'confirm',p:{msg:nm(d)}})},
  confyes(){const f=U.confirmFn;U.confirmFn=null;f&&f()},
- addleave(el){const id=el.dataset.id;const a=$('#lf').value,b=$('#lt').value||a;if(!a)return;
-  const A=new Date(a+'T00:00:00'),B=new Date(b+'T00:00:00');if(B<A)return;const ds=[];for(let x=new Date(A);x<=B&&ds.length<120;x.setDate(x.getDate()+1))ds.push(x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate()));
-  mutate('Leave added for {0}',[nmPair(docById(id))],()=>{const l=S.leaves[id]=S.leaves[id]||[];ds.forEach(x=>{if(!l.includes(x))l.push(x)})})},
- rmleave(el,e){e.preventDefault();const id=el.dataset.id,date=el.dataset.date;mutate('Leave removed for {0}',[nmPair(docById(id))],()=>{S.leaves[id]=(S.leaves[id]||[]).filter(x=>x!==date)})},
+ vtab(el){U.vtab=el.dataset.v;render()},
+ wview(el){U.wview=el.dataset.v;render()},
+ about(el,e){if(e)e.preventDefault();pushSheet({t:'about'})},
+ vacnew(el){if(!U.unlocked)return askPin();pushSheet({t:'vac',p:{doc:el.dataset.doc||'',from:el.dataset.from||''}})},
+ vacedit(el){pushSheet({t:'vac',p:{id:el.dataset.vid}})},
+ vcell(el){pushSheet({t:'vac',p:{id:el.dataset.vid}})},
+ vempty(el){if(!U.unlocked)return;pushSheet({t:'vac',p:{doc:el.dataset.id,from:el.dataset.date}})},
+ vacsave(el){
+  const id=el.dataset.vid,doc=$('#vf_doc').value,type=$('#vf_type').value,status=$('#vf_st').value,from=$('#vf_from').value,to=$('#vf_to').value,note=$('#vf_note').value.trim(),clr=$('#vf_clr').checked;
+  if(!from||!to||from>to)return toast(t('From date must be before To date'),1);
+  const rec={doc,type,status,from,to,note},cl=clr?shiftsInRange(doc,from,to):[];
+  popSheet();
+  mutate(id?'Vacation updated for {0}':'Vacation added for {0}',[nmPair(docById(doc))],()=>{
+    if(id)Object.assign(S.vacations.find(x=>x.id===id),rec);else S.vacations.push(Object.assign({id:'v'+Date.now()},rec));
+    cl.forEach(c=>{const D=dayRec(c.ym,c.d);D[c.s]=D[c.s].filter(x=>x!==doc)});
+  });
+ },
+ vacdel(el){const id=el.dataset.vid;const v=S.vacations.find(x=>x.id===id);popSheet();mutate('Vacation removed for {0}',[nmPair(docById(v.doc))],()=>{S.vacations=S.vacations.filter(x=>x!==v)})},
  wscope(el){U.wscope=el.dataset.v;render()},
  afilter(el){U.afilter=el.dataset.v;render()},
  sim(){pushSheet({t:'sim'})},
@@ -1022,19 +1185,19 @@ const ACT={
  settings(){pushSheet({t:'settings'})},
  logsheet(){pushSheet({t:'log'})},
  saverules(){
-  const ms=+$('#r_ms').value||S.maxShifts,mc=+$('#r_mc').value||S.maxConsec;
+  const ms=+$('#r_ms').value||S.maxShifts,mc=+$('#r_mc').value||S.maxConsec,ad=+$('#r_ad').value||S.annualDays;
   const tm=[0,1,2].map(s=>[$('#t'+s+'a').value||S.times[s][0],$('#t'+s+'b').value||S.times[s][1]]);
-  mutate('Settings changed',null,()=>{S.maxShifts=ms;S.maxConsec=mc;S.times=tm});
+  mutate('Settings changed',null,()=>{S.maxShifts=ms;S.maxConsec=mc;S.times=tm;S.annualDays=ad});
  },
  setpin(){const v=$('#newpin').value;if(v.length<4)return toast(t('New PIN (4+ digits)'),1);mutate('Settings changed',null,()=>{S.pin=v});toast(t('PIN updated'))},
- exjson(){download('oncall-schedule-'+new Date().toISOString().slice(0,10)+'.json','application/json',JSON.stringify({app:'oncall-command-center',version:1,exportedAt:new Date().toISOString(),state:{docs:S.docs,months:S.months,leaves:S.leaves,times:S.times,maxShifts:S.maxShifts,maxConsec:S.maxConsec}},null,1))},
+ exjson(){download('oncall-schedule-'+new Date().toISOString().slice(0,10)+'.json','application/json',JSON.stringify({app:'oncall-command-center',version:1,exportedAt:new Date().toISOString(),state:{docs:S.docs,months:S.months,vacations:S.vacations,annualDays:S.annualDays,times:S.times,maxShifts:S.maxShifts,maxConsec:S.maxConsec}},null,1))},
  imjson(){$('#imfile').click()},
  exics(el){download('oncall-schedule.ics','text/calendar',icsFor(el.dataset.id||''))},
  print(){closeSheets();setTimeout(()=>window.print(),150)},
  share(){const url=location.href;if(navigator.share){navigator.share({title:t('On-Call Command Center'),url}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast(t('Link copied')))}},
  resetdec(){U.confirmFn=()=>{closeSheets();mutate('Original roster restored',null,()=>{S.months['2026-12']=decMonth()})};pushSheet({t:'confirm',p:{}})},
  regen(){const ym=U.month;U.confirmFn=()=>{closeSheets();mutate('Month regenerated: {0}',[{ar:monthName(ym),en:monthName(ym)}],()=>{S.months[ym]=genMonth(ym,S.docs)})};pushSheet({t:'confirm',p:{}})},
- resetall(){U.confirmFn=()=>{store.del(KEY);S=seedState();LANG=S.lang;undoS.length=0;redoS.length=0;ALC={};U.sheets=[];U.swap=null;save();render()};pushSheet({t:'confirm',p:{}})}
+ resetall(){U.confirmFn=()=>{store.del(KEY);S=seedState();LANG=S.lang;undoS.length=0;redoS.length=0;ALC={};LVC=null;U.sheets=[];U.swap=null;save();render()};pushSheet({t:'confirm',p:{}})}
 };
 function filterPick(q){q=q.trim().toLowerCase();$$('.pr.pick[data-name]').forEach(r=>r.classList.toggle('hide',q&&!r.dataset.name.includes(q)))}
 
@@ -1054,10 +1217,13 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   const k=e.target.dataset&&e.target.dataset.in;
   if(k==='msel'){U.month=e.target.value;render()}
+  if(k==='vdoc'){U.vdoc=e.target.value;render()}
+  if(k==='vtype'){U.vtype=e.target.value;render()}
+  if(k==='vacchg')vacSummary();
   if(k==='wsort'){U.wsort=e.target.value;render()}
   if(e.target.id==='imfile'){
     const f=e.target.files[0];if(!f)return;const r=new FileReader();
-    r.onload=()=>{try{const o=JSON.parse(r.result);const st=o.state||o;if(!st.docs||!st.months)throw 0;mutate('Schedule imported',null,()=>{S.docs=st.docs;S.months=st.months;S.leaves=st.leaves||{};if(st.times)S.times=st.times;if(st.maxShifts)S.maxShifts=st.maxShifts;if(st.maxConsec)S.maxConsec=st.maxConsec});toast(t('Imported'))}catch(x){toast(t('Invalid file'),1)}};
+    r.onload=()=>{try{const o=JSON.parse(r.result);const st=o.state||o;if(!st.docs||!st.months)throw 0;mutate('Schedule imported',null,()=>{S.docs=st.docs;S.months=st.months;S.vacations=st.vacations||legacyLeaves(st.leaves||{});S.annualDays=st.annualDays||30;if(st.times)S.times=st.times;if(st.maxShifts)S.maxShifts=st.maxShifts;if(st.maxConsec)S.maxConsec=st.maxConsec});toast(t('Imported'))}catch(x){toast(t('Invalid file'),1)}};
     r.readAsText(f);e.target.value='';
   }
 });
