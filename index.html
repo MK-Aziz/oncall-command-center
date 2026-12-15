@@ -209,7 +209,7 @@ label.f{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin
 .wh2 .a::before{background:var(--s0)}.wh2 .b::before{background:var(--s1)}.wh2 .c::before{background:var(--s2)}
 
 /* TIMELINE */
-.tlw{overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);max-height:calc(100dvh - 250px);-webkit-overflow-scrolling:touch}
+.tlw{overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);-webkit-overflow-scrolling:touch}
 .tl{display:grid;width:max-content;min-width:100%}
 .tl .c{height:30px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:700}
 .tl .hd{position:sticky;top:0;z-index:3;background:var(--card2);height:42px;line-height:1.1;text-align:center}
@@ -270,6 +270,8 @@ body.ed .tl .em{cursor:pointer}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 footer.ft{text-align:center;color:var(--muted);font-size:12px;padding:18px 12px}
 
+:root[dir=rtl] .tl .nmc{right:0}:root[dir=ltr] .tl .nmc{left:0}
+.toast,.swapbar{left:12px;right:12px}
 /* clarity + vacations */
 .kpi span{display:block}
 .kpi small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}
@@ -301,6 +303,9 @@ body.ed .tl .em.vq{cursor:pointer}
 .about p{margin:6px 0}
 .about ul{margin:6px 0;padding-inline-start:20px}
 .about li{margin:4px 0}
+[data-a],[data-swp]{cursor:pointer}
+.tl .em:not(.vq){cursor:default}
+body.ed .tl .em{cursor:pointer}
 @media print{
   header.top,nav,.demo,.editbar,.bar,.swapbar,.toast,.ov{display:none!important}
   body{background:#fff}main{padding:0}.card,.dc{box-shadow:none}
@@ -315,7 +320,7 @@ window.addEventListener('error',function(e){var v=document.getElementById('view'
 <header class="top"><div class="hrow" id="hdr"></div></header>
 <div id="bars"></div>
 <nav class="topnav" id="tnav" aria-label="Views"></nav>
-<main id="view"><div id="boot" style="padding:28px 16px;text-align:center;color:#5B6B7F;font:15px -apple-system,Segoe UI,Tahoma,sans-serif">جارٍ التحميل… / Loading…</div>
+<main id="view"><div id="boot" style="padding:28px 16px;text-align:center;color:#5B6B7F;font:15px -apple-system,Segoe UI,Tahoma,sans-serif">جارٍ التحميل… / Loading…<div style="opacity:0;animation:bh 0s 3s forwards;margin-top:14px;font-size:14px">إذا بقيت هذه الصفحة هكذا، افتح الرابط في Safari<br>If this stays, open in Safari:<br><a href="https://mk-aziz.github.io/oncall-command-center/" style="word-break:break-all">https://mk-aziz.github.io/oncall-command-center/</a></div></div><style>@keyframes bh{to{opacity:1}}</style>
 <noscript><div style="max-width:520px;margin:30px auto;padding:20px;border:2px solid #B8892B;border-radius:14px;background:#fff;color:#0F2740;font:16px/1.6 -apple-system,Segoe UI,Tahoma,sans-serif;text-align:center">
 <p dir="rtl"><b>هذه الصفحة تحتاج إلى تشغيل JavaScript.</b><br>إذا فتحت الملف من واتساب أو البريد أو معاينة «الملفات»، فافتح الرابط التالي في Safari بدلاً من ذلك:</p>
 <p dir="ltr"><b>This page needs JavaScript.</b><br>If you opened the file from WhatsApp, Mail or the Files preview, open this link in Safari instead:</p>
@@ -426,7 +431,7 @@ const isoD=(ym,d)=>ym+'-'+pad(d);
 function ymd(dt){return{ym:ymOf(dt.getFullYear(),dt.getMonth()+1),d:dt.getDate()}}
 function shiftDay(ym,d,off){const p=parseYM(ym);return ymd(new Date(p.y,p.m-1,d+off))}
 const LOC=()=>LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB';
-const fmt=(dt,o)=>new Intl.DateTimeFormat(LOC(),o).format(dt);
+const fmt=(dt,o)=>{try{return new Intl.DateTimeFormat(LOC(),o).format(dt)}catch(e){try{return new Intl.DateTimeFormat('en-GB',o).format(dt)}catch(e2){return dt.toDateString()}}};
 const monthName=ym=>{const p=parseYM(ym);return fmt(new Date(p.y,p.m-1,1),{month:'long',year:'numeric'})};
 const monthShort=ym=>{const p=parseYM(ym);return fmt(new Date(p.y,p.m-1,1),{month:'long'})};
 const wdName=(w,long)=>fmt(new Date(2023,0,1+w),{weekday:long?'long':'short'});
@@ -504,7 +509,7 @@ const nm=d=>d?(LANG==='ar'?d.ar:d.en):'?';
 const nmPair=d=>d?{ar:d.ar,en:d.en}:{ar:'?',en:'?'};
 function ini(d){const s=LANG==='ar'?d.ar:d.en;const w=s.replace(/-/g,' ').split(' ').filter(Boolean);return LANG==='ar'?(w[0][0]+(w[1]?'‌'+w[1][0]:'')):(w[0][0]+(w[w.length-1][0]||'')).toUpperCase()}
 const hue=id=>(parseInt(id.slice(1),10)*47+200)%360;
-const av=(d,c)=>`<span class="av ${c||''}" style="background:hsl(${hue(d.id)} 45% 38%)">${esc(ini(d))}</span>`;
+const av=(d,c)=>`<span class="av ${c||''}" style="background:hsl(${hue(d.id)},45%,38%)">${esc(ini(d))}</span>`;
 const SHN=['Morning','Evening','Night'];
 const shName=s=>t(SHN[s]);
 const shClass=s=>'s'+s;
@@ -550,7 +555,7 @@ function alertsFor(ym){
   Object.keys(cnt).forEach(id=>{if(cnt[id]>S.maxShifts)out.push({ty:'max',sv:'warn',ym,d:0,s:0,id,n:cnt[id]})});
   ALC[ym]=out;return out;
 }
-function alertsFlat(yms){return yms.flatMap(alertsFor)}
+function alertsFlat(yms){return [].concat.apply([],yms.map(alertsFor))}
 function alertText(a){
   const d=docById(a.id),n=nm(d);
   switch(a.ty){
@@ -680,7 +685,12 @@ function renderNav(){
   $('#bnav').innerHTML=prim.map(k=>`<button class="bt ${U.tab===k?'on':''}" data-a="tab" data-v="${k}">${IC[k]}<span>${t(TABS.find(x=>x[0]===k)[1])}</span></button>`).join('')+
    `<button class="bt ${moreOn?'on':''}" data-a="more">${IC.more}<span>${moreOn?t(TABS.find(x=>x[0]===U.tab)[1]):t('More')}</span>${ac?`<span class="bdg">${ac}</span>`:''}</button>`;
 }
-function render(){
+function showFatal(e){
+  const v=document.getElementById('view');if(!v)return;
+  v.innerHTML='<div style="max-width:520px;margin:30px auto;padding:20px;border:2px solid #B3261E;border-radius:14px;background:#fff;color:#0F2740;font:15px/1.6 -apple-system,Segoe UI,Tahoma,sans-serif;direction:ltr;text-align:left"><b>Something went wrong / حدث خطأ</b><br><code style="font-size:12px;word-break:break-all">'+String((e&&e.message)||e).replace(/</g,'&lt;')+'</code><br><br><button style="padding:10px 16px;font-size:16px;border-radius:10px;border:1px solid #0B2A4A;background:#0B2A4A;color:#fff" onclick="try{localStorage.removeItem(\''+KEY+'\')}catch(x){};location.reload()">Reset saved data and reload / إعادة ضبط البيانات</button></div>';
+}
+function render(){try{renderInner()}catch(e){showFatal(e);try{console.error(e)}catch(x){}}}
+function renderInner(){
   applyLang();renderHeader();renderNav();
   const v=$('#view');const y=window.scrollY;const tl=$('.tlw');const tx=tl?[tl.scrollLeft,tl.scrollTop]:null;
   v.innerHTML=({today:vToday,month:vMonth,quarter:vQuarter,timeline:vTimeline,vacations:vVacations,doctors:vDoctors,workload:vWorkload,alerts:vAlerts}[U.tab])();
@@ -830,7 +840,7 @@ function vQuarter(){
   });
   h+=`</div>`;
   // doctor load by month stacked
-  const rows=S.docs.map(d=>({d,m:yms.map(m=>stats(d.id,[m]).tot)})).map(r=>({...r,tot:r.m.reduce((a,b)=>a+b,0)})).sort((a,b)=>b.tot-a.tot);
+  const rows=S.docs.map(d=>({d,m:yms.map(m=>stats(d.id,[m]).tot)})).map(r=>Object.assign({},r,{tot:r.m.reduce((a,b)=>a+b,0)})).sort((a,b)=>b.tot-a.tot);
   const mx=Math.max(1,...rows.map(r=>r.tot));
   const shade=['var(--navy2)','var(--teal)','var(--gold)'];
   h+=`<div class="card" style="margin-top:12px"><h3>${t('Doctor load by month')}</h3><div class="hint">${t("Each bar is a doctor's total shifts over the quarter; colours are months.")}</div><div class="wh2" style="margin-bottom:8px">${yms.map((m,i)=>`<span style="--c:${shade[i]}"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${shade[i]};margin-inline-end:5px"></i>${monthShort(m)}</span>`).join('')}</div>
