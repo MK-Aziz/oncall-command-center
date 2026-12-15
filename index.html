@@ -395,11 +395,13 @@ E|M|S
 F|M|S
 C|U|S
 H|U|M`;
+const used055=new Set();
+function new055(r){let x;do{x='055'+String(Math.floor(r()*10000000)).padStart(7,'0')}while(used055.has(x));used055.add(x);return x}
 function seedDocs(){
   const r=rng(20261215);
   return DOC_SEED.map((n,i)=>{
     const w=n[1].toLowerCase().replace(/[^a-z ]/g,'').split(' ');
-    const ph='05'+[0,5,3,4,9,6][Math.floor(r()*6)]+String(Math.floor(r()*10000000)).padStart(7,'0');
+    const ph=new055(r);
     return {id:'d'+(i+1),ar:n[0],en:n[1],spec:i%4,phone:ph,email:w[0]+'.'+w[w.length-1]+'@oncall-demo.example'};
   });
 }
@@ -453,7 +455,7 @@ function seedState(){
   ['2026-10','2026-11'].forEach(m=>months[m]=genMonth(m,docs));
   months['2026-12']=decMonth();
   ['2027-01','2027-02','2027-03'].forEach(m=>months[m]=genMonth(m,docs));
-  return {v:1,lang:'ar',theme:'auto',pin:'1234',maxShifts:7,maxConsec:5,
+  return {v:1,phone055:1,lang:'ar',theme:'auto',pin:'1234',maxShifts:7,maxConsec:5,
     times:[['07:30','15:30'],['15:30','23:30'],['23:30','07:30']],
     docs,months,annualDays:30,log:[],vacations:[
       {id:'v1',doc:'d11',type:'annual',from:'2026-12-08',to:'2026-12-10',note:'',status:'approved'},
@@ -464,7 +466,7 @@ function seedState(){
 }
 let S=load();
 function load(){
-  try{const j=store.get(KEY);if(j){const o=JSON.parse(j);if(o&&o.v===1&&o.docs&&o.months){if(!o.vacations){o.vacations=legacyLeaves(o.leaves||{});delete o.leaves}if(!o.annualDays)o.annualDays=30;return o}}}catch(e){}
+  try{const j=store.get(KEY);if(j){const o=JSON.parse(j);if(o&&o.v===1&&o.docs&&o.months){if(!o.vacations){o.vacations=legacyLeaves(o.leaves||{});delete o.leaves}if(!o.annualDays)o.annualDays=30;if(!o.phone055){const r=rng(5550055);const seen=new Set();o.docs.forEach(d=>{if(!/^055\d{7}$/.test(d.phone||'')||seen.has(d.phone)){used055.clear();seen.forEach(x=>used055.add(x));d.phone=new055(r)}seen.add(d.phone)});o.phone055=1}return o}}}catch(e){}
   return seedState();
 }
 function save(){store.set(KEY,JSON.stringify(S))}
@@ -1016,7 +1018,10 @@ const SHEETS={
   const vl=S.vacations.filter(v=>v.doc===d.id).sort((a,b)=>a.from.localeCompare(b.from));
   const nx=nextShiftOf(d.id);
   const b=`<div class="dl" style="padding-top:0">${av(d)}<div class="nm"><b style="font-size:18px">${esc(nm(d))}</b><small>${specName(d)}</small></div></div>
-   <div class="bar">${contactBtns(d)}<span class="sub"><bdi>${esc(d.phone)}</bdi><br><bdi>${esc(d.email)}</bdi></span><span class="sp"></span>${U.unlocked?`<button class="btn sm" data-a="docedit" data-id="${d.id}">${t('Edit contact')}</button>`:''}</div>
+   <div class="card" style="padding:4px 12px;margin:10px 0">
+    <a class="pr" href="tel:${esc(d.phone)}" style="text-decoration:none;color:inherit"><span class="ib">${IC.phone}</span><div class="nm"><small>${t('Phone')}</small><bdi style="font-size:16px">${esc(d.phone)}</bdi></div><span class="btn sm">${t('Call')}</span></a>
+    <a class="pr" href="mailto:${esc(d.email)}" style="text-decoration:none;color:inherit"><span class="ib">${IC.mail}</span><div class="nm"><small>${t('Email')}</small><bdi style="font-size:15px;word-break:break-all">${esc(d.email)}</bdi></div><span class="btn sm">${t('Email')}</span></a></div>
+   ${U.unlocked?`<div class="bar" style="margin-top:0"><button class="btn sm" data-a="docedit" data-id="${d.id}">${t('Edit contact')}</button></div>`:''}
    <div class="grid g4" style="grid-template-columns:repeat(4,1fr)"><div class="kpi"><b>${st.tot}</b><span>${t('Shifts')}</span></div><div class="kpi"><b>${st.sh[2]}</b><span>${t('Nights')}</span></div><div class="kpi"><b>${st.we}</b><span>${t('Weekends')}</span></div><div class="kpi"><b>${st.hours}</b><span>${t('Hours')}</span></div></div>
    ${nx?`<div class="sub" style="margin-top:8px">${t('Next:')} ${dateMed(nx.ym,nx.d)} · ${shName(nx.s)}</div>`:''}
    <div class="sec">${monthName(ym)}</div>${cal}
