@@ -32,3 +32,9 @@ Open `index.html` — no build, no server, no dependencies.
 **التعديل:** أيقونة القفل ثم الرمز التجريبي `1234`؛ يمكن إضافة المناوب أو استبداله أو تبديله أو حذفه، وتسجيل الإجازات، وتعديل بيانات الأطباء، مع تراجع/إعادة وسجل بالتغييرات. تُحفظ التعديلات على نفس الجهاز، وللمشاركة يوجد تصدير JSON وتقويم ICS.
 
 **شرح الأرقام:** من داخل اللوحة اضغط «كيف تُحسب الأرقام» (التغطية، مؤشر التوازن، الساعات، رصيد الإجازات، التنبيهات).
+
+---
+
+## Development
+See [`CLAUDE.md`](CLAUDE.md) for architecture, rules and hand-off notes.
+`node tools/smoke.mjs` runs a dependency-free browser smoke test (needs Chrome and Node 22+).
