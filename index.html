@@ -62,7 +62,7 @@ nav.topnav::-webkit-scrollbar{display:none}
 .tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
 :root[data-theme=dark] .tab.on{background:var(--teal);border-color:var(--teal);color:#04161a}
 .bdg{background:var(--err);color:#fff;border-radius:99px;font-size:11px;padding:0 6px;min-width:18px;text-align:center}
-nav.bot{display:none;position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(var(--sab) + 4px);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+nav.bot{display:none;position:fixed;left:0;right:0;inset-inline:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(var(--sab) + 4px);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
 nav.bot .bt{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:11px;color:var(--muted);font-weight:600;position:relative;min-height:50px}
 nav.bot .bt.on{color:var(--teal)}
 nav.bot .bt svg{width:22px;height:22px}
@@ -241,7 +241,7 @@ body.ed .tl .em{cursor:pointer}
 .al .tx{flex:1;min-width:0}.al .tx b{display:block}.al .tx small{color:var(--muted)}
 
 /* SHEETS */
-.ov{position:fixed;inset:0;z-index:100;background:rgba(5,15,28,.55);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:100;background:rgba(5,15,28,.55);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
 .sheet.wide{max-width:760px}
 @media(min-width:700px){.ov{align-items:center}.sheet{border-radius:20px;max-height:88vh}}
@@ -309,10 +309,17 @@ body.ed .tl .em.vq{cursor:pointer}
 </style>
 </head>
 <body>
+<script>
+window.addEventListener('error',function(e){var v=document.getElementById('view');if(v&&!window.__oncall){v.innerHTML='<div style="max-width:520px;margin:30px auto;padding:20px;border:2px solid #B3261E;border-radius:14px;background:#fff;color:#0F2740;font:15px/1.6 -apple-system,Segoe UI,Tahoma,sans-serif;direction:ltr;text-align:left"><b>The app could not start / تعذّر تشغيل التطبيق</b><br><code style="font-size:12px;word-break:break-all">'+String(e.message||e).replace(/</g,'&lt;')+'</code><br><br>Try Safari: <a href="https://mk-aziz.github.io/oncall-command-center/">https://mk-aziz.github.io/oncall-command-center/</a></div>'}});
+</script>
 <header class="top"><div class="hrow" id="hdr"></div></header>
 <div id="bars"></div>
 <nav class="topnav" id="tnav" aria-label="Views"></nav>
-<main id="view"></main>
+<main id="view"><div id="boot" style="padding:28px 16px;text-align:center;color:#5B6B7F;font:15px -apple-system,Segoe UI,Tahoma,sans-serif">جارٍ التحميل… / Loading…</div>
+<noscript><div style="max-width:520px;margin:30px auto;padding:20px;border:2px solid #B8892B;border-radius:14px;background:#fff;color:#0F2740;font:16px/1.6 -apple-system,Segoe UI,Tahoma,sans-serif;text-align:center">
+<p dir="rtl"><b>هذه الصفحة تحتاج إلى تشغيل JavaScript.</b><br>إذا فتحت الملف من واتساب أو البريد أو معاينة «الملفات»، فافتح الرابط التالي في Safari بدلاً من ذلك:</p>
+<p dir="ltr"><b>This page needs JavaScript.</b><br>If you opened the file from WhatsApp, Mail or the Files preview, open this link in Safari instead:</p>
+<p><a href="https://mk-aziz.github.io/oncall-command-center/" style="word-break:break-all">https://mk-aziz.github.io/oncall-command-center/</a></p></div></noscript></main>
 <footer class="ft" id="ftr"></footer>
 <nav class="bot" id="bnav" aria-label="Views"></nav>
 <div id="ovh"></div>
